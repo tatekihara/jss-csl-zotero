@@ -33,13 +33,49 @@
     render as (Author ORIGYEAR=TRANSYEAR: page), e.g. (Merton 1957=2024: 78);
     reprints WITHOUT a translator render as (Author [ORIGYEAR] YEAR).
 
-    KNOWN LIMITATION: For translated works the 3rd edition bibliography
-    requires a two-part entry (original record, then the translation in
-    full-width parentheses). A single Zotero item cannot hold both
-    records, so the bibliography renders the translation itself as
-    AUTHOR，ORIGYEAR=TRANSYEAR，TITLE，TRANSLATOR訳，PUBLISHER
-    (pre-3rd-edition notation); edit such entries into the two-part
-    form manually before submission.
+    TRANSLATED BOOKS (v1.1): For translated books the 3rd edition
+    bibliography requires a two-part entry (original record, then the
+    translation in full-width parentheses; sec. 4.4(6), p.25). When the
+    item has an AUTHOR and the original title is supplied (Extra field
+    line "Original Title: ..."), together with the Original Date /
+    Original Publisher / Original Place fields, the style renders the
+    two-part entry automatically. Enter the original title with its
+    capitalization already following the rules of its language (the
+    style does not re-case it). The translation part lists translators
+    only (the format has no editor slot):
+    AUTHOR ORIGYEAR, ORIGTITLE, ORIGPLACE: ORIGPUBLISHER.（訳者名訳，訳書年，
+    『訳書名』出版社名．）. Without an original title the entry falls back to
+    the pre-v1.1 single-part notation AUTHOR，ORIGYEAR=TRANSYEAR，TITLE，
+    TRANSLATOR訳，PUBLISHER (an approximation; see README).
+    KNOWN LIMITATION: citeproc-js drops the comma after the family name
+    of Latin-alphabet authors on Japanese-language items (renders
+    "Fromm Erich," not "Fromm, Erich,"); add the comma by hand before
+    submission if needed. Translated JOURNAL ARTICLES in edited volumes
+    (same section of the guide) are not auto-formatted in this version.
+    In-text citations for translated works join co-authors with "and"
+    and use "et al." for three or more. This DEPARTS from a literal
+    reading of the guide: translations sit under sec. 4.4 (works in
+    Japanese), and sec. 3.2 (p.9) joins those with a nakaguro. The
+    guide never states the rule for translations, and its own examples
+    there split on the script of the names, while the two-part
+    bibliography entry (sec. 4.4(6)) is in Latin script, so this style
+    follows the Latin convention. A translated work whose authors are
+    entered in a non-Latin script (kanji, hangul, Cyrillic, ...) gets
+    the same treatment; CSL cannot test a name for script, so this
+    cannot be branched on. Change either by hand before submission.
+
+    DATASETS (v1.1): Zotero "Dataset" items render per sec. 4.5.4
+    (pp.31-32). With the Format field filled (e.g. MRDF): 『ファイル名称』
+    [FORMAT]，提供機関名（リポジトリ欄），入手先（アーカイブ欄）より入手．
+    (Japanese) or TITLE[FORMAT], REPO-LOCATION: REPOSITORY, ARCHIVE-
+    LOCATION: ARCHIVE. (English). With Format empty: online-database
+    format 「データ名」，（取得日，URL）． per sec. 4.5.4.1; the Repository
+    and Archive fields are NOT rendered in that case (the format has no
+    slot for them). Always enter a creator (use the single-field mode for
+    an institution). (取得日，URL) renders only when BOTH Access Date and
+    URL are present. The Type and Version Number fields are never
+    rendered. A DOI can be given as a https://doi.org/ URL in the URL
+    field.
 
     NOTE: Webpages and blog posts with an empty Date field show the
     year of the Accessed date in the year slot (style guide sec. 3.8.1(2),
@@ -68,7 +104,7 @@
     <category citation-format="author-date"/>
     <category field="sociology"/>
     <summary>日本社会学会が公式に提供するスタイルではありません（unofficial）。『社会学評論スタイルガイド』第3版に準拠した有志による引用スタイルで、標準の Zotero に対応（Zotero 9 で動作確認）。日英混在文献リストに対応。Unofficial style, not endorsed by the Japan Sociological Society. Originally developed as a CSL-M style for Juris-M by Lewis and Sato, adapted for standard Zotero by Kihara.</summary>
-    <updated>2026-07-29T00:00:00+09:00</updated>
+    <updated>2026-08-27T00:00:00+09:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
@@ -99,6 +135,14 @@
       <term name="editor" form="short">編</term>
       <term name="no date" form="short">n.d.</term>
       <term name="page-range-delimiter">-</term>
+      <!-- ja レイアウト内で and="text" を使うのは訳書2部形式の原典部
+           （contributors-原典-半角）だけ。既定の ja ロケールでは「と」に
+           なるため、規定20頁の欧文書式（… and …）に合わせて上書きする -->
+      <term name="and">and</term>
+      <!-- 訳書・翻訳論文の割注で原著者が3名以上のとき「ほか」でなく et al. を
+           出すために使う（規定3.2 本文9頁は英語の文献を et al. とする）。
+           ja ロケールの et-al 語（ほか）は和文文献用にそのまま残す -->
+      <term name="and others">et al.</term>
     </terms>
   </locale>
 
@@ -118,6 +162,16 @@
         <names variable="translator"/>
         <text macro="title-半角"/>
       </substitute>
+    </names>
+  </macro>
+
+  <!-- 訳書・翻訳論文の割注用: and でつなぎ、3名以上は et al. とする。規定は訳書の
+       割注を定めていないため、これは規定外の設計判断（詳細は本ファイル冒頭のコメントと
+       README を参照）。ja レイアウトから呼ばれる -->
+  <macro name="contributors-short-訳書">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <et-al term="and others"/>
     </names>
   </macro>
 
@@ -177,6 +231,19 @@
       </if>
       <else-if type="bill book graphic legal_case legislation motion_picture report song" match="any">
         <text variable="title" text-case="title" font-style="italic"/>
+      </else-if>
+      <!-- dataset: MRDF（フォーマット欄あり）は書籍扱いのイタリック（規定 4.5.4.2、
+           本文32頁の欧文例）。フォーマット欄が空ならオンラインデータベース
+           （規定 4.5.4.1）としてクォート -->
+      <else-if type="dataset">
+        <choose>
+          <if variable="medium">
+            <text variable="title" text-case="title" font-style="italic"/>
+          </if>
+          <else>
+            <text variable="title" text-case="title" quotes="true"/>
+          </else>
+        </choose>
       </else-if>
       <else>
         <text variable="title" text-case="title" quotes="true"/>
@@ -302,33 +369,40 @@
   </macro>
 
   <macro name="description-半角">
-    <group delimiter=" ">
-      <group delimiter=", ">
-        <choose>
-          <if type="interview">
-            <text variable="medium" text-case="capitalize-first"/>
-          </if>
-        </choose>
-        <choose>
-          <if variable="title" match="none"/>
-          <else-if type="thesis personal_communication"/>
-          <else-if variable="genre">
-            <group delimiter=" ">
-              <text variable="genre" text-case="capitalize-first"/>
-              <choose>
-                <if type="report">
-                  <number variable="number"/>
-                </if>
-              </choose>
-            </group>
-          </else-if>
-        </choose>
-      </group>
-      <group delimiter=" " prefix="(" suffix=")">
-        <text term="version"/>
-        <text variable="version"/>
-      </group>
-    </group>
+    <choose>
+      <!-- dataset は除外: 種類欄（genre）・バージョン欄（version）は規定 4.5.4 の型に
+           対応する位置がないため出力しない（除外しないと (version v3) や種類欄の
+           文字列が規定外の位置に漏れる） -->
+      <if type="dataset" match="none">
+        <group delimiter=" ">
+          <group delimiter=", ">
+            <choose>
+              <if type="interview">
+                <text variable="medium" text-case="capitalize-first"/>
+              </if>
+            </choose>
+            <choose>
+              <if variable="title" match="none"/>
+              <else-if type="thesis personal_communication"/>
+              <else-if variable="genre">
+                <group delimiter=" ">
+                  <text variable="genre" text-case="capitalize-first"/>
+                  <choose>
+                    <if type="report">
+                      <number variable="number"/>
+                    </if>
+                  </choose>
+                </group>
+              </else-if>
+            </choose>
+          </group>
+          <group delimiter=" " prefix="(" suffix=")">
+            <text term="version"/>
+            <text variable="version"/>
+          </group>
+        </group>
+      </if>
+    </choose>
   </macro>
 
   <macro name="access-core-半角">
@@ -363,6 +437,17 @@
           </else-if>
         </choose>
       </if>
+      <!-- dataset: フォーマット欄（medium）は [MRDF] としてタイトル直後に出すので
+           末尾の (MRDF) は出さない。アーカイブ欄は入手先として本体に出すので、
+           access-core の archive フォールバックによる二重出力も避け、
+           URL と取得日がそろったときだけ（取得日，URL）を出す（規定 4.5.4.1） -->
+      <else-if type="dataset">
+        <choose>
+          <if variable="accessed URL" match="all">
+            <text macro="access-core-半角"/>
+          </if>
+        </choose>
+      </else-if>
       <else-if variable="accessed">
         <choose>
           <if variable="URL archive" match="any">
@@ -486,6 +571,18 @@
       </else-if>
       <else-if type="webpage post post-weblog" match="any">
         <text variable="title" prefix="「" suffix="」"/>
+      </else-if>
+      <!-- dataset: MRDF（フォーマット欄あり）は『ファイル名称』（規定 4.5.4.2、本文31頁）、
+           フォーマット欄が空ならオンラインデータベースの「データ名」（規定 4.5.4.1） -->
+      <else-if type="dataset">
+        <choose>
+          <if variable="medium">
+            <text variable="title" prefix="『" suffix="』"/>
+          </if>
+          <else>
+            <text variable="title" prefix="「" suffix="」"/>
+          </else>
+        </choose>
       </else-if>
       <else>
         <text variable="title" prefix="「" suffix="」"/>
@@ -662,6 +759,15 @@
           </else-if>
         </choose>
       </if>
+      <!-- dataset: 半角版と同じ理由で、URL と取得日がそろったときだけ
+           （取得日，URL）を出す（規定 4.5.4.1、本文31頁） -->
+      <else-if type="dataset">
+        <choose>
+          <if variable="accessed URL" match="all">
+            <text macro="access-core-全角"/>
+          </if>
+        </choose>
+      </else-if>
       <else-if variable="accessed">
         <choose>
           <if variable="URL archive" match="any">
@@ -695,6 +801,45 @@
   </macro>
 
   <!-- ============ SHARED MACROS ============ -->
+
+  <!-- dataset のフォーマット欄（CSL: medium）をタイトル直後に密着で出す。
+       規定 4.5.4.2（本文31-32頁）の印字例は和文・欧文とも半角角カッコで
+       『…面接票 0350』[MRDF]，／ Poll #965[MRDF], の形（空白なし） -->
+  <macro name="dataset-medium-tight">
+    <choose>
+      <if type="dataset">
+        <text variable="medium" prefix="[" suffix="]"/>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- 訳書2部形式の原典部の著者名。既知の近似: citeproc-js は言語欄が ja の
+       アイテムでは純ラテン文字の名前も「混合」扱いに格下げし、sort-separator を
+       無視して「姓 名」を空白連結で出す（citeproc.js の _isRomanesque が
+       Item.language の先頭2文字 ja/zh で ret=1 に落とし、その分岐は姓と名を
+       空白で直結する。name-part の affix も同エンジンが除去するため回避不能）。
+       このため規定25頁の「Fromm, Erich, 1941,」の姓直後のカンマは出せず、
+       「Fromm Erich, 1941,」となる。共著2人目以降が名-姓順にならないのも
+       同じ制約（規定19頁）。提出前に手でカンマを足す旨をガイドで案内する -->
+  <macro name="contributors-原典-半角">
+    <names variable="author">
+      <name and="text" name-as-sort-order="first" sort-separator=", " delimiter=", " delimiter-precedes-last="never"/>
+    </names>
+  </macro>
+
+  <!-- dataset の入手先（欧文）: 規定 4.5.4.2 の型「所在地: 入手先.」（本文32頁）。
+       Zotero のアーカイブ欄（入手先）・アーカイブの場所欄（その所在地）を使う -->
+  <macro name="dataset-distributor-半角">
+    <choose>
+      <!-- 入手先も MRDF 書式（フォーマット欄あり）のときだけ出す -->
+      <if type="dataset" variable="medium" match="all">
+        <group delimiter=": ">
+          <text variable="archive_location"/>
+          <text variable="archive"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
 
   <macro name="issued-year-effective">
     <choose>
@@ -806,7 +951,17 @@
 
   <macro name="layout-citation-全角">
     <group delimiter=" ">
-      <text macro="contributors-short-全角"/>
+      <choose>
+        <!-- 訳書・翻訳論文（著者＋翻訳者）は原著者が欧文なので欧文の規則で連結する。
+             著者がないアイテム（編者のみの訳書など）と、翻訳者のいない再版・復刻版は
+             従来どおり全角の規則に落とす -->
+        <if variable="author translator" match="all">
+          <text macro="contributors-short-訳書"/>
+        </if>
+        <else>
+          <text macro="contributors-short-全角"/>
+        </else>
+      </choose>
       <text macro="layout-citation-year-page"/>
     </group>
   </macro>
@@ -893,8 +1048,70 @@
     </sort>
 
     <!-- Japanese bibliography -->
-    <layout suffix="．" locale="ja">
-      <group delimiter="，">
+    <layout locale="ja">
+      <choose>
+        <!-- 訳書の規定2部形式（規定 4.4⑹、本文25頁）: 原典の書誌情報.（訳者名訳，
+             翻訳の出版年，『訳書のタイトル』出版社名．）
+             原題（Extra 欄の Original Title 行 → CSL original-title）が入力されて
+             いるときだけこの形式になり、なければ従来の1部形式（近似）のまま。原典部は半角欧文書式・末尾半角ピリオド、訳書部は全角丸カッコ内で
+             末尾全角ピリオド（いずれも規定の指示）。原典の年は Original Date 欄、
+             出版社・出版地は Original Publisher / Original Place 欄から取る -->
+        <!-- 分岐条件に author を含める: 著者のない（編者だけの）アイテムが2部形式に
+             入ると原典部が年から始まって崩れるため、従来形にフォールバックさせる。
+             original-date も必須にする: 原著年が未入力のまま2部形式に入ると、原典部の
+             年に訳書の刊行年が印字され、原典がその年にその出版社から出たという事実に
+             反する書誌になるため。未入力なら1部形式に落とす -->
+        <if type="book" variable="author translator original-title original-date" match="all">
+          <group>
+            <group delimiter=", " suffix=".">
+              <text macro="contributors-原典-半角"/>
+              <date variable="original-date" form="numeric" date-parts="year"/>
+              <!-- 原題の大文字小文字は入力どおり（text-case="title" は言語欄 ja の
+                   アイテムでは citeproc-js が適用しないため付けない。英語原題は
+                   規定19頁のとおり利用者が整えて入力する。README・ガイドに明記） -->
+              <text variable="original-title" font-style="italic"/>
+              <!-- 原出版地は原出版社があるときだけ出す（出版社欠落時に地名だけが
+                   裸で残り出版社と誤読されるのを防ぐ） -->
+              <choose>
+                <if variable="original-publisher">
+                  <group delimiter=": ">
+                    <text variable="original-publisher-place"/>
+                    <text variable="original-publisher"/>
+                  </group>
+                </if>
+              </choose>
+            </group>
+            <group prefix="（" suffix="）">
+              <group delimiter="，" suffix="．">
+                <!-- 訳書部は規定25頁の型どおり訳者のみ（編集者名の行があっても
+                     この部には出さない。規定の型に編者のスロットがないため） -->
+                <names variable="translator">
+                  <name delimiter="・"/>
+                  <label form="short"/>
+                </names>
+                <!-- 訳書年は issued を直接描かず year マクロと同じ経路を通す。
+                     直接描くと出版年月日が空のときに年が黙って消え（割注は n.d. と
+                     出るのに文献リストからは落ちる）、曖昧性解消の記号だけが
+                     残ることがある -->
+                <group>
+                  <text macro="issued-year-effective"/>
+                  <text variable="year-suffix"/>
+                </group>
+                <group>
+                  <text variable="title" prefix="『" suffix="』"/>
+                  <text variable="publisher"/>
+                </group>
+              </group>
+            </group>
+            <!-- 電子媒体で利用した訳書の（取得日，URL）等を2部形式でも保持する
+                 （消えると入力した取得情報が黙って失われるため）。末尾に全角ピリオド -->
+            <group suffix="．">
+              <text macro="access-全角"/>
+            </group>
+          </group>
+        </if>
+        <else>
+      <group delimiter="，" suffix="．">
         <text macro="contributors-全角"/>
         <text macro="year"/>
         <group>
@@ -906,6 +1123,31 @@
                 <text macro="precise-date-全角"/>
               </group>
             </if>
+            <!-- dataset 和文: MRDF は「『ファイル名称』[データ形式]，提供機関名，入手先.」
+                 （規定 4.5.4.2、本文31頁。提供機関名=リポジトリ欄、入手先=アーカイブ欄で
+                 「より入手」はスタイルが付ける）。フォーマット欄が空なら
+                 オンラインデータベース「「データ名」，（取得日，URL）.」（規定 4.5.4.1。
+                 （取得日，URL）はレイアウト末尾の access-全角 が出す） -->
+            <else-if type="dataset">
+              <group delimiter="，">
+                <group>
+                  <text macro="title-全角"/>
+                  <text macro="dataset-medium-tight"/>
+                </group>
+                <!-- 提供機関・入手先を出すのは MRDF 書式（フォーマット欄あり）のときだけ。
+                     フォーマット欄が空のオンラインデータベース書式（規定 4.5.4.1）の型には
+                     提供機関・入手先のスロットがないため、リポジトリ欄・アーカイブ欄が
+                     埋まっていても出力しない -->
+                <choose>
+                  <if variable="medium">
+                    <group delimiter="，">
+                      <text variable="publisher"/>
+                      <text variable="archive" suffix="より入手"/>
+                    </group>
+                  </if>
+                </choose>
+              </group>
+            </else-if>
             <else>
               <text macro="title-全角"/>
               <text macro="container-contributors-全角"/>
@@ -943,6 +1185,8 @@
           </else>
         </choose>
       </group>
+        </else>
+      </choose>
     </layout>
 
     <!-- English bibliography -->
@@ -950,7 +1194,10 @@
       <group delimiter=", " suffix=".">
         <text macro="contributors-半角"/>
         <text macro="year"/>
-        <text macro="title-半角"/>
+        <group>
+          <text macro="title-半角"/>
+          <text macro="dataset-medium-tight"/>
+        </group>
         <text macro="description-半角"/>
         <text macro="secondary-contributors-半角"/>
         <text macro="container-contributors-半角"/>
@@ -959,10 +1206,16 @@
         <text macro="collection-title-半角"/>
         <text macro="precise-date-半角"/>
         <choose>
-          <if type="article-journal" match="none">
+          <!-- dataset の提供機関（publisher）は MRDF 書式（フォーマット欄あり）のときだけ。
+               オンラインデータベース書式（規定 4.5.4.1）の型に提供機関のスロットはない -->
+          <if type="article-journal dataset" match="none">
             <text macro="publisher-半角"/>
           </if>
+          <else-if type="dataset" variable="medium" match="all">
+            <text macro="publisher-半角"/>
+          </else-if>
         </choose>
+        <text macro="dataset-distributor-半角"/>
         <text macro="location-of-chapter"/>
         <text macro="locators-comma"/>
         <choose>

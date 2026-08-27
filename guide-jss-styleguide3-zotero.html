@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>社会学評論スタイル（非公式）Zotero 使い方ガイド</title>
-<meta name="description" content="日本社会学会『社会学評論スタイルガイド』第3版に準拠した非公式の Zotero 用引用スタイル（CSL）の使い方ガイド。Zotero の各欄に何を入力すると、本文中の引用と文献リストがどう出力されるのかを、和書・雑誌論文・編書・分担執筆・訳書・英語文献・ウェブページ・ブログ記事の実例で示します。">
+<meta name="description" content="日本社会学会『社会学評論スタイルガイド』第3版に準拠した非公式の Zotero 用引用スタイル（CSL）の使い方ガイド。Zotero の各欄に何を入力すると、本文中の引用と文献リストがどう出力されるのかを、和書・雑誌論文・編書・分担執筆・訳書・翻訳論文・英語文献・ウェブページ・ブログ記事・データセットの実例で示します。">
 <link rel="canonical" href="https://tatekihara.github.io/jss-csl-zotero/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="社会学評論スタイル（非公式）Zotero 使い方ガイド">
-<meta property="og:description" content="日本社会学会『社会学評論スタイルガイド』第3版に準拠した非公式の Zotero 用引用スタイル（CSL）の使い方ガイド。Zotero の各欄に何を入力すると、本文中の引用と文献リストがどう出力されるのかを、和書・雑誌論文・編書・分担執筆・訳書・英語文献・ウェブページ・ブログ記事の実例で示します。">
+<meta property="og:description" content="日本社会学会『社会学評論スタイルガイド』第3版に準拠した非公式の Zotero 用引用スタイル（CSL）の使い方ガイド。Zotero の各欄に何を入力すると、本文中の引用と文献リストがどう出力されるのかを、和書・雑誌論文・編書・分担執筆・訳書・翻訳論文・英語文献・ウェブページ・ブログ記事・データセットの実例で示します。">
 <meta property="og:url" content="https://tatekihara.github.io/jss-csl-zotero/">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://tatekihara.github.io/jss-csl-zotero/og-card.png">
@@ -22,7 +22,7 @@
  "@context": "https://schema.org",
  "@type": "TechArticle",
  "headline": "社会学評論スタイル（非公式）Zotero 使い方ガイド",
- "description": "日本社会学会『社会学評論スタイルガイド』第3版に準拠した非公式の Zotero 用引用スタイル（CSL）の使い方ガイド。Zotero の各欄に何を入力すると、本文中の引用と文献リストがどう出力されるのかを、和書・雑誌論文・編書・分担執筆・訳書・英語文献・ウェブページ・ブログ記事の実例で示します。",
+ "description": "日本社会学会『社会学評論スタイルガイド』第3版に準拠した非公式の Zotero 用引用スタイル（CSL）の使い方ガイド。Zotero の各欄に何を入力すると、本文中の引用と文献リストがどう出力されるのかを、和書・雑誌論文・編書・分担執筆・訳書・翻訳論文・英語文献・ウェブページ・ブログ記事・データセットの実例で示します。",
  "inLanguage": "ja",
  "mainEntityOfPage": "https://tatekihara.github.io/jss-csl-zotero/",
  "image": "https://tatekihara.github.io/jss-csl-zotero/og-card.png",
@@ -52,12 +52,14 @@
   --bg: #faf9f6; --fg: #1f2328; --muted: #59636e; --line: #d9d4c8;
   --panel: #ffffff; --accent: #7a1f2b; --accent-soft: #f6ebe7;
   --warn-bg: #fdf3e3; --warn-line: #d9a441; --code-bg: #f0ede5;
+  --alert-bg: #fdeeed; --alert-line: #b3362a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #16181c; --fg: #e7e4dd; --muted: #a3a89f; --line: #3a3f45;
     --panel: #1f2228; --accent: #d98b93; --accent-soft: #2c2325;
     --warn-bg: #2b2515; --warn-line: #a97f2f; --code-bg: #2a2d33;
+    --alert-bg: #2f1b19; --alert-line: #cf7168;
   }
 }
 * { box-sizing: border-box; }
@@ -82,6 +84,9 @@ h3 { font-size: 1.05rem; margin: 1.8rem 0 .6rem; color: var(--accent); }
   border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0;
 }
 .must strong { display: block; margin-bottom: .2rem; }
+/* 版の更新案内だけ赤系にする */
+.must.update-notice { background: var(--alert-bg); border-color: var(--alert-line); }
+.must.update-notice strong { color: var(--alert-line); }
 .card {
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   padding: 1.2rem 1.3rem; margin: 1.4rem 0;
@@ -99,6 +104,11 @@ h3 { font-size: 1.05rem; margin: 1.8rem 0 .6rem; color: var(--accent); }
   vertical-align: top; overflow-wrap: anywhere;
 }
 .input th { width: 9.5em; background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+/* 欄名の下に付ける入力操作の注記（値のセルには Zotero に入れる値だけを残す） */
+.input th .how {
+  display: block; font-weight: 400; font-size: .78rem; color: var(--muted);
+  white-space: normal; line-height: 1.5; margin-top: .1rem;
+}
 .out-label { font-size: .78rem; color: var(--muted); margin: .7rem 0 .15rem; }
 .out-label:first-child { margin-top: 0; }
 .bib, .cite {
@@ -145,12 +155,15 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
   --bg: #fbfbfa; --fg: #1b1b1b; --muted: #57574f; --line: #d4d3cc;
   --panel: #ffffff; --accent: #1f3b63; --accent-soft: #eef1f5;
   --warn-bg: #f2f2ee; --warn-line: #1b1b1b; --code-bg: #eeeeea;
+  /* 警告の赤（#e60012）系 */
+  --alert-bg: #fdeceb; --alert-line: #e60012;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #15161a; --fg: #e6e5e0; --muted: #a0a099; --line: #3b3d42;
     --panel: #1c1e22; --accent: #8fb3dd; --accent-soft: #23272e;
     --warn-bg: #212327; --warn-line: #e6e5e0; --code-bg: #26282d;
+    --alert-bg: #3a1a18; --alert-line: #ff5252;
   }
 }
 /* リード段落（冒頭と「はじめに」）を本文と同じ濃さにする */
@@ -158,6 +171,9 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 /* 注意書きは角のない四角い囲みにする（アンバーの塗り枠はやめ、墨の細枠＋淡い地） */
 .must { border: 1px solid var(--warn-line); border-radius: 0; background: var(--warn-bg); padding: .9rem 1.1rem; }
 .manual-fix { border: 1px solid var(--warn-line); border-radius: 0; background: var(--warn-bg); }
+/* 注意書きの中の箇条書き（更新のお知らせの変更点） */
+.must ul { margin: .55rem 0; padding-left: 1.3rem; }
+.must li { margin-bottom: .35rem; }
 
 </style>
 </head>
@@ -166,30 +182,44 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 
 <header class="top">
 <h1>社会学評論スタイル（非公式）Zotero 使い方ガイド</h1>
+<p class="lead"><strong>.csl ファイル v1.1 対応版</strong>（2026年8月27日更新）</p>
 <p class="lead"><strong>このZotero用のcslスタイルは、日本社会学会が公式に提供または承認したものではありません。</strong>『社会学評論スタイルガイド』第3版を参照して木原盾/Tate KIHARA（慶應義塾大学）が湘南藤沢キャンパスでの教育目的に作成した非公式のスタイルで、CC BY-SA 3.0ライセンスに従い公開しているものです。他の方の利用は妨げませんが、各自の責任で使ってください。</p>
 <nav class="toc">
-<a href="#about">Zotero と CSL について</a><a href="#styleguide">スタイルガイドについて</a><a href="#install">ダウンロードとインストール</a><a href="#must">必ず守る2点</a><a href="#types">文献タイプ別の入力と出力</a><a href="#faq">よくある失敗</a><a href="#credits">クレジット</a><a href="#dev">開発・検証と注意</a><a href="#links">リンク</a>
+<a href="#about">Zotero と CSL について</a><a href="#styleguide">スタイルガイドについて</a><a href="#install">ダウンロードとインストール</a><a href="#must">必ず守る2点</a><a href="#types">文献タイプ別の入力と出力</a><a href="#names">本文中の言及</a><a href="#faq">よくある失敗</a><a href="#credits">クレジット</a><a href="#dev">開発・検証と注意</a><a href="#links">リンク</a>
 </nav>
 </header>
 
+<div class="must update-notice">
+<strong>以前の版（v1.0-beta、2026年7月29日公開）をお使いの方へ: v1.1 をダウンロードして入れ直してください</strong>
+新しい .csl ファイルを<a href="https://github.com/tatekihara/jss-csl-zotero/releases/latest">リリースページ</a>からダウンロードし、<a href="#install">ダウンロードとインストール</a>の「2. 社会学評論スタイル（.csl ファイル）を追加する」と同じ操作で追加するだけで更新できます。スタイルの ID が同じなので、古い版は自動で置き換わり、Zotero のライブラリや作成中の原稿はそのまま使えます。v1.1 の変更点は次のとおりです。
+<ul>
+<li>訳書の文献リストを『スタイルガイド』の2部形式（原典の書誌＋丸カッコ内に和訳の書誌）で出せるようになりました。原典の情報を入力したときだけ切り替わり、入れなければ従来どおりの形のままです。</li>
+<li>データセット・統計表の引用に対応しました。e-Stat などのオンラインデータベースと、ICPSR・SSJDA などのデータファイル（MRDF）の2つの書式が出ます。</li>
+<li>訳書の本文中の引用で、原著者が複数のときの連結を変えました。（Brown and Lauder 2006=2012）のように and でつなぎ、3名以上のときは筆頭著者だけを出して et al. を付けます。</li>
+<li>この使い方ガイドに「本文中で研究者名に言及するとき」の節を追加しました。</li>
+</ul>
+なお、訳書で使う「Original Date」欄には Zotero 7.0.32（2026年1月14日公開）以降が必要です。この欄は 7.0.31（2026年1月12日公開）で追加され、7.0.32 で引用に反映されるようになりました。欄が見当たらない場合は Zotero 本体を更新してください。
+</div>
+
 <h2>はじめに</h2>
-<p class="lead">「社会学評論スタイル」は、『社会学評論スタイルガイド』第3版にできるかぎり準拠した、文献管理ソフト Zotero 用の引用スタイル（CSL ファイル）です。Zotero に登録した文献情報から、本文中の引用と文献リストを、規定の書式で自動作成できます。</p>
-<p class="lead">欧文と日本語が混在する引用文献の出力は、従来の Zotero では困難でした。本スタイルは、文献の「言語」欄の値に応じて和文と欧文の書式を自動で切り替えることで、これを可能にします。主な想定利用者は、木原研究会（ゼミ）で卒業プロジェクトや修士論文を書く学生です。ただし、以下に示すようなマニュアルの操作はまだ必要となります。必ずREADMEと下記を読んだ上でご利用ください。</p>
-<p class="lead">このcslファイルは、木原盾/Tate KIHARA（慶應義塾大学）が、Kei SATO氏（京都大学）がCC BY-SA 3.0ライセンスのもとで公開しているJuris-M用スタイル「Juris-Mで社会学評論」をフォークし、標準のZoteroで使えるように移植したものです。</p>
-<p class="lead">以下では、Zoteroの各項目にどのような情報を入力すれば、どのような本文中の引用や文献リストが出力されるのかを、文献の種類ごとに実例を用いて説明します。掲載する例はすべて実在の文献で、その書誌データを Zotero と同じ引用処理エンジン（citeproc-js）で本スタイルにより出力した実際の結果です（訳書の「手で直した後の形」として示す1行だけは、自動出力ではありません）。</p>
+<p class="lead">「社会学評論スタイル」は、日本社会学会の『社会学評論スタイルガイド』第3版（以下『スタイルガイド』と略します）にできるかぎり準拠した、文献管理ソフト Zotero 用の引用スタイル（CSL ファイル）です。Zotero に登録した文献情報から、本文中の引用と文献リストを、『スタイルガイド』の書式で自動作成できます。</p>
+<p class="lead">欧文と日本語が混在する引用文献の出力は、従来の Zotero では困難でした。本スタイルは、文献の「言語」欄の値に応じて和文と欧文の書式を自動で切り替えることで、これを可能にします。主な想定利用者は、木原研究会（ゼミ）で卒業プロジェクトや修士論文を書く学生です。ただし、文献リストの並べ替えなど、提出前の手直しがいくつか残ります。必ず、この下の説明と<a href="https://github.com/tatekihara/jss-csl-zotero">配布ページの README</a>を読んだうえでご利用ください。</p>
+<p class="lead">この .csl ファイルは、Kei SATO氏（京都大学）が CC BY-SA 3.0 ライセンスのもとで公開している Juris-M 用スタイル「Juris-Mで社会学評論」を、木原盾/Tate KIHARA（慶應義塾大学）がフォークし、標準の Zotero で使えるように移植したものです。</p>
+<p class="lead">以下では、Zoteroの各項目にどのような情報を入力すれば、どのような本文中の引用や文献リストが出力されるのかを、文献の種類ごとに実例を用いて説明します。掲載する例はすべて実在の文献で、その書誌データを Zotero と同じ引用処理エンジン（citeproc-js）で本スタイルにより出力した実際の結果です。例外は、手直しの見本として示す2行だけです（訳書カードの破線ボックスの1行は、自動出力にカンマ1文字を手で足したもの。翻訳論文カードの破線ボックスの1行は、『スタイルガイド』の2部形式に手で書き直したものです）。</p>
 
 <h2 id="about">Zotero と CSL について</h2>
 <p>Zoteroは、無料の文献管理ソフトです。ウェブページや論文から書誌情報を取り込み、ライブラリに保存しておくことで、原稿中の引用と文献リストを自動で作成できます。</p>
 <p>引用や文献リストの書式を定めるのが、CSL（Citation Style Language）ファイルです。拡張子が <code>.csl</code> のファイルごとに1つの書式が設定されており、Zoteroで使用するスタイルを切り替えるだけで、投稿先に応じた書式に変更できます。</p>
-<p>「社会学評論」スタイルはZoteroに標準搭載されていないため、ここで配布する .csl ファイルを追加して使用します。追加は初回のみで、その後はスタイル一覧から選択できます。</p>
+<p>「社会学評論スタイル」はZoteroに標準搭載されていないため、ここで配布する .csl ファイルを追加して使用します。追加は初回のみで、その後はスタイル一覧から選択できます。</p>
 
 <h2 id="styleguide">『社会学評論スタイルガイド』について</h2>
 <p>『社会学評論スタイルガイド』は、日本社会学会編集委員会が作成した論文執筆の手引きで、本文中の引用や参考文献の書式を定めています。現行の第3版は、日本社会学会のウェブサイトで全文が公開されています（<a href="https://jss-sociology.org/bulletin/guide/">https://jss-sociology.org/bulletin/guide/</a>）。『社会学評論』への投稿に限らず、社会学論文で広く用いられており、木原研究会で日本語の卒業プロジェクトや修士論文を書く場合も、この書式に従うことを求めます。</p>
-<p>ここで配布する .csl は、第3版の引用・参考文献書式を、Zoteroで可能な範囲で再現したものです。自動出力では対応できない箇所については、以下の説明とREADMEで注意点を示しています。</p>
+<p>ここで配布する .csl ファイルは、第3版の引用・参考文献の書式を、Zoteroで可能な範囲で再現したものです。自動出力では対応できない箇所については、以下の説明と<a href="https://github.com/tatekihara/jss-csl-zotero">配布ページの README</a>で注意点を示しています。</p>
 
 <h2 id="install">ダウンロードとインストール</h2>
 
 <h3>1. Zotero 本体を入れる</h3>
+<p><strong>2026年1月以降の版（7.0.32 以降）が必要です。</strong>訳書で使う「Original Date」欄が引用に反映されるようになったのが Zotero 7.0.32（2026年1月14日公開）だからです。これから入れる場合は公式サイトから最新版が入るので気にしなくて構いません。すでに Zotero をお使いの場合は、更新されているか確かめてください。</p>
 <ol>
 <li>Zotero の公式サイトのダウンロードページ（<a href="https://www.zotero.org/download/">https://www.zotero.org/download/</a>）を開き、使っているパソコン（Windows・Mac・Linux）用のインストーラーをダウンロードしてインストールします。無料です。</li>
 <li>同じページから「Zotero Connector」（ブラウザの拡張機能）も入れてください。ウェブサイトや論文のページから書誌情報をボタンで取り込むには、これが必要です。Chrome・Firefox・Edge 用が配布されていて、Safari 用は Zotero 本体に同梱されています（Safari の設定の機能拡張の欄で有効にします）。</li>
@@ -215,7 +245,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 
 <div class="must">
 <strong>2. 文献リストの並び順は、提出前に必ず自分で確認して手修正する</strong>
-規定では和文文献も著者のローマ字読みのアルファベット順に並べますが、Zotero は漢字の読みを知らないため、和文文献は漢字の文字コード順に並びます。これはスタイルでは直せません。最後に並び順を確認して、必要なら手で並べ替えるところまでがセットです。ただし、Word の文献リストは中身が Zotero の管理するフィールドなので、そのまま並べ替えても引用を足した時点で書き戻されて消えます。手直しは原稿が固まってから、Word の Zotero タブでフィールドの連結を切る操作（Unlink Citations）をしたあとに行ってください。切ると Zotero 側からは戻せないので、切る前のファイルを別名で残しておくと安全です。
+『スタイルガイド』では和文文献も著者のローマ字読みのアルファベット順に並べますが、Zotero は漢字の読みを知らないため、和文文献は漢字の文字コード順に並びます。これはスタイルでは直せません。最後に並び順を確認して、必要なら手で並べ替えるところまでがセットです。ただし、Word の文献リストは中身が Zotero の管理するフィールドなので、そのまま並べ替えても引用を足した時点で書き戻されて消えます。手直しは原稿が固まってから、Word の Zotero タブでフィールドの連結を切る操作（Unlink Citations）をしたあとに行ってください。切ると Zotero 側からは戻せないので、切る前のファイルを別名で残しておくと安全です。
 </div>
 
 <h2 id="types">文献タイプ別: 入力と出力</h2>
@@ -246,6 +276,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
   </div>
   
   <p class="note">ポイント: 著者名は「姓」と「名」を別々の欄に入れます。出力では姓と名がスペースなしでつながります。「言語」欄の ja を忘れずに。共著の場合は作成者の行を人数分増やすだけで、ナカグロ（・）は自動で入ります。副題は――（2倍ダッシュ）でつないで題名欄に入れます。</p>
+  
 </section>
 
 <section class="card">
@@ -274,7 +305,8 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
     </div>
   </div>
   
-  <p class="note">ポイント: 「ページ数」欄には「21-40」のように全部の桁を入れてください。規定の略記（たとえば 254-272 なら 254-72）は自動で行われます。『』や巻(号)、コロンなどの記号も自動です。</p>
+  <p class="note">ポイント: 「ページ数」欄には「21-40」のように全部の桁を入れてください。『スタイルガイド』が定める略記（たとえば 254-272 なら 254-72）は自動で行われます。『』や巻(号)、コロンなどの記号も自動です。</p>
+  
 </section>
 
 <section class="card">
@@ -301,7 +333,9 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
     </div>
   </div>
   
-  <p class="note">ポイント: 作成者の行の左にある「著者名」という文字をクリックすると、種類を「編集者名」に変えられます。「編」の字は自動で付きます。なお、この本は奥付を見ると、発行者が慶應義塾大学総合政策学部、発売所が慶應義塾大学出版会という、やや珍しい分担になっています。規定の考え方では出版社の欄に入れるのは発行元なので、ここでは慶應義塾大学出版会ではなく総合政策学部を採用していますが、慶應義塾大学出版会としても間違いとは言えないかもしれません。いずれにせよ、引用にはこうした細かい確認が求められることがあります。</p>
+  <p class="note">ポイント: 作成者の行の左にある「著者名」という文字をクリックすると、種類を「編集者名」に変えられます。「編」の字は自動で付きます。</p>
+  <p class="note"><strong>この例の出版社について。</strong>この本は奥付を見ると、発行者が慶應義塾大学総合政策学部、発売所が慶應義塾大学出版会という、やや珍しい分担になっています。『スタイルガイド』の考え方では出版社の欄に入れるのは発行元なので、ここでは総合政策学部を入れました。引用には、こうした細かい確認が必要になることがあります。</p>
+  
 </section>
 
 <section class="card">
@@ -333,6 +367,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
   </div>
   
   <p class="note">ポイント: 「書籍の章」タイプを使い、章の著者と本全体の編者を両方入れます。サブタイトルは――（2倍ダッシュ）でつないで題名欄・書籍名欄に入れます。「章題」編者名編『書名』の並びは自動です。</p>
+  
 </section>
 
 <section class="card">
@@ -350,13 +385,16 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 <tr><th>出版年月日</th><td>2024</td></tr>
 <tr><th>出版社</th><td>みすず書房</td></tr>
 <tr><th>Original Date</th><td>1957</td></tr>
+<tr><th>Original Publisher</th><td>The Free Press</td></tr>
+<tr><th>Original Place</th><td>Glencoe, Ill.</td></tr>
+<tr><th>その他</th><td>Original Title: Social Theory and Social Structure</td></tr>
 <tr><th>言語</th><td>ja</td></tr></table>
     </div>
     <div class="arrow" aria-hidden="true">&#8594;</div>
     <div class="output">
       <div class="panel-label">出力される形</div>
       <p class="out-label">文献リスト</p>
-      <p class="bib">Merton Robert K.，1957=2024，『社会理論と社会構造』森東吾・森好夫・金沢実・中島竜太郎訳，みすず書房．</p>
+      <p class="bib">Merton Robert K., 1957, <i>Social Theory and Social Structure</i>, Glencoe, Ill.: The Free Press.（森東吾・森好夫・金沢実・中島竜太郎訳，2024，『社会理論と社会構造』みすず書房．）</p>
       <p class="out-label">本文中の引用</p>
       <p class="cite">（Merton 1957=2024）</p>
       <p class="out-label">ページ付きで引用するとき</p>
@@ -364,11 +402,58 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
     </div>
   </div>
   <div class="manual-fix">
-    <p class="manual-step">&#8595; 提出前に、文献リストのこの項目だけ<strong>手で</strong>規定の2部形式に直します（自動では出ません）</p>
+    <p class="manual-step">&#8595; 提出前に、原著者の姓のあとにカンマを1つだけ<strong>手で</strong>足します（Merton Robert K. → Merton, Robert K.。技術的な制約でこのカンマだけは自動で出ません）</p>
     <p class="bib">Merton, Robert K., 1957, <i>Social Theory and Social Structure</i>, Glencoe, Ill.: The Free Press.（森東吾・森好夫・金沢実・中島竜太郎訳，2024，『社会理論と社会構造』みすず書房．）</p>
-    <p class="note-inline">規定の型: 原典の書誌情報 .（訳者名訳，翻訳の出版年，『訳書のタイトル』出版社名．）。本文中の引用は直す必要がありません。</p>
+    <p class="note-inline">『スタイルガイド』の型: 原典の書誌情報 .（訳者名訳，翻訳の出版年，『訳書のタイトル』出版社名．）。この例で手を入れるのはカンマ1つだけです。原著が共著のときは、2人目以降の著者を名-姓の順に並べ替える手直しも要ります（『スタイルガイド』の欧文書誌では2人目以降は名が先です）。本文中の引用は直す必要がありません。</p>
   </div>
-  <p class="note">ポイント: (1) 作成者に「翻訳者名」の行を追加する、(2) 「出版年月日」は訳書の年、(3) 原著の年は「Original Date」欄に入れる、の3点セットです。「出版年月日」に入れるのは自分が参照した版の年です。この例は2024年の新装版を参照した場合で、例えば、1961年の初版の訳を参照した場合は2024ではなく1961を入れることになります。原著者名は「姓: Merton　名: Robert K.」のようにアルファベットのフルネームで入れてください。本文中の引用が規定どおりの（Merton 1957=2024）の形になります（カタカナで入れると本文中の引用もカタカナになり、規定の形から外れます）。なお、スタイルガイドの規定では訳書は「原典の書誌＋丸カッコ内に和訳の書誌」という形なので、規定どおりの完全な形にする場合は、文献リストのこの項目だけ提出前に手で直してください（本文中の引用はこのままで規定どおりです）。</p>
+  <p class="note">ポイント: 訳書で注意するのは次の4点です。(1) 作成者に「翻訳者名」の行を追加する、(2) 「出版年月日」に自分が参照した版の刊行年を入れる、(3) 「Original Date」欄に原著の年を入れる、(4) 原著者名をアルファベットで入力する（この例では「姓: Merton　名: Robert K.」。カタカナで入れると本文中の引用もカタカナになり、『スタイルガイド』の形から外れます）。この4点がそろうと、本文中の引用が（Merton 1957=2024）の形になります。なお、この例は2024年の新装版を参照した場合です。1961年の初版で読んだなら、「出版年月日」は2024ではなく1961を入れます。「Original Date」欄のほうは、どの版で読んでも原著の年（この例では1957）のままです。</p>
+  <p class="note"><strong>『スタイルガイド』の2部形式にするには、原典の情報を4つ入れます。</strong>原著の年を「Original Date」欄（上の(3)と同じ欄です）、出版社を「Original Publisher」欄、出版地を「Original Place」欄に入れ、原題は専用の欄がないので「その他」欄に「Original Title: 原題」という1行を書きます。4つそろえてください。原典の出版社を入れないと、「出版地: 出版社」の部分が丸ごと落ちます。原題は入力したとおりの大文字小文字で出るので、英語の書名は、途中の冠詞・前置詞・接続詞を除いて単語の頭を大文字にして入力します（『スタイルガイド』本文19頁。ドイツ語・フランス語の規則も同じ頁にあります）。</p>
+  <p class="note"><strong>2部形式になるのは、著者・翻訳者名・Original Date・原題の4つがそろった「書籍」だけです。</strong>1つでも欠けると簡略形（Merton Robert K.，1957=2024，『社会理論と社会構造』森東吾・森好夫・金沢実・中島竜太郎訳，みすず書房．）で出ます。とくに Original Date を空にしたまま原題だけを入れても2部形式にはなりません（原典が何年に出たのか分からないまま原典の書誌を組み立てると、訳書の年が原典の年として印字されてしまうためです）。編者しかいないアイテムも、原題を書いても簡略形のままです。本文中の引用（Merton 1957=2024）は、どちらの形でも同じです。</p>
+  <p class="note"><strong>簡略形は『スタイルガイド』にない書き方です。</strong>これは、原典の情報が入っていなくても何か出力できるように本スタイルが作った独自の近似です。原典の書誌が手元にない段階の作業用と考えて、提出前には原典の情報を入れて2部形式にするか、手で書き直してください。本文中の引用の「=」のほうは、『スタイルガイド』の定めどおりです。「=」を使わないのは文献リスト上だけで（刊行のことば）、本文9頁は訳書の割注を（Goffman 1961=1984）の形で記載すると定めています。</p>
+  <p class="note"><strong>2部形式の丸カッコ内に出る人名は、訳者だけです。</strong>『スタイルガイド』の型が訳者だけだからで、編集者名の行を入れていても出ません。監訳者などを示したいときは提出前に手で足してください。</p>
+  <p class="note"><strong>原著者が複数のときは、本文中の引用が and でつながります。</strong>（Brown and Lauder 2006=2012）のようになり、3名以上のときは筆頭著者だけを出して et al. を付けます。『スタイルガイド』はこの場合を定めていないので、本スタイルの判断です。ナカグロにしたい場合と、原著者名を漢字・ハングルなどラテン文字以外で入力した訳書は、提出前に手で直してください。</p>
+  <p class="note"><strong>編書に収められた翻訳論文は、次のカードを見てください。</strong></p>
+  
+</section>
+
+<section class="card">
+  <h3>翻訳論文（編書に収められた訳）</h3>
+  <div class="io">
+    <div class="input">
+      <div class="panel-label">Zotero に入力</div>
+      <table><tr><th>アイテムの種類</th><td>書籍の章</td></tr>
+<tr><th>題名</th><td>グローバル化・知識・マグネット経済の神話</td></tr>
+<tr><th>書籍名</th><td>グローバル化・社会変動と教育 1 市場と労働の教育社会学</td></tr>
+<tr><th>著者名</th><td>姓: Brown　名: Phillip</td></tr>
+<tr><th>著者名</th><td>姓: Lauder　名: Hugh</td></tr>
+<tr><th>翻訳者名</th><td>姓: 中村　名: 高康</td></tr>
+<tr><th>編集者名</th><td>姓: 広田　名: 照幸</td></tr>
+<tr><th>編集者名</th><td>姓: 吉田　名: 文</td></tr>
+<tr><th>編集者名</th><td>姓: 本田　名: 由紀</td></tr>
+<tr><th>出版年月日</th><td>2012</td></tr>
+<tr><th>出版社</th><td>東京大学出版会</td></tr>
+<tr><th>ページ数</th><td>153-177</td></tr>
+<tr><th>Original Date</th><td>2006</td></tr>
+<tr><th>言語</th><td>ja</td></tr></table>
+    </div>
+    <div class="arrow" aria-hidden="true">&#8594;</div>
+    <div class="output">
+      <div class="panel-label">出力される形</div>
+      <p class="out-label">文献リスト</p>
+      <p class="bib">Brown Phillip・Lauder Hugh，2006=2012，「グローバル化・知識・マグネット経済の神話」広田照幸・吉田文・本田由紀編『グローバル化・社会変動と教育 1 市場と労働の教育社会学』中村高康訳，東京大学出版会，153-77．</p>
+      <p class="out-label">本文中の引用</p>
+      <p class="cite">（Brown and Lauder 2006=2012）</p>
+      
+    </div>
+  </div>
+  
+  <p class="note">ポイント: 外国語の本や雑誌に出た論文の訳が、編書の1章として収められている場合です。「書籍の章」タイプを使い、原著者・訳者・所収書の編者を入れ、原著の年を「Original Date」欄に入れます。原著者名はアルファベットで入力してください。</p>
+  <p class="note"><strong>『スタイルガイド』4.4(6)（本文25頁）の2部形式には対応していません。</strong>原典の書誌（訳のもとになった版の編者・書名・出版社・ページなど）を入れる欄が Zotero 側にないためです。この形式にするには、下の破線ボックスのように文献リストを手で書き直してください。本文中の引用のほうは直す必要がありません。</p>
+  <div class="manual-fix">
+    <p class="manual-step">&#8595; 『スタイルガイド』の2部形式にするには、提出前に<strong>手で</strong>書き直します（原典の編者・書名・出版地・出版社・ページは自分で調べて書きます）</p>
+    <p class="bib">Brown, Phillip and Hugh Lauder, 2006, “Globalisation, Knowledge and the Myth of the Magnet Economy,” Hugh Lauder, Phillip Brown, Jo-Anne Dillabough and A. H. Halsey eds., <i>Education, Globalization, and Social Change</i>, Oxford: Oxford University Press, 317-40.（中村高康訳，2012，「グローバル化・知識・マグネット経済の神話」広田照幸・吉田文・本田由紀編訳『グローバル化・社会変動と教育 1 市場と労働の教育社会学』東京大学出版会，153-77．）</p>
+    <p class="note-inline">『スタイルガイド』の型: 原典の書誌情報 .（訳者名訳，翻訳の出版年，「翻訳論文のタイトル」所収書の編者名編『所収書のタイトル』出版社名，翻訳論文の初ページ - 終ページ．）。<strong>「原典」は、訳のもとになった版です。</strong>この本は英語版リーディングスの抄訳なので、原典はそのリーディングスの収録章になります（同じ題名の論文が雑誌にも出ていますが、訳されたのは章のほうです）。原典の書誌は欧文の規則（『スタイルガイド』4.2、本文19-20頁）で書きます。著者名は1人目だけ姓-名の順で2人目以降は名-姓の順、編者名は全員ふつうの語順のままにして、あいだを and でつなぎます。この例のように編者が編訳者を兼ねるときは「編訳」と書きます。本文中の引用（Brown and Lauder 2006=2012）は書き直す必要がありません。</p>
+  </div>
 </section>
 
 <section class="card">
@@ -395,6 +480,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
   </div>
   
   <p class="note">ポイント: 英語文献は「言語」欄が空のままで英語書式（カンマ区切り、書名イタリック）になります（英語書式が既定のため）。英語の本は「都市」欄（出版地）も入れてください。出版地: 出版社 の形（New York: Russell Sage Foundation）で出ます。サブタイトルはコロンでつないで題名欄に入れます。</p>
+  
 </section>
 
 <section class="card">
@@ -424,6 +510,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
   </div>
   
   <p class="note">ポイント: 2人の共著は「Feliciano, Cynthia and Yader R. Lanuza」のように and で自動連結されます（姓が先になるのは1人目だけ）。誌名のイタリックや、ページの略記（211-241 と入力すると 211-41）も自動です。</p>
+  
 </section>
 
 <section class="card">
@@ -432,9 +519,9 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
     <div class="input">
       <div class="panel-label">Zotero に入力</div>
       <table><tr><th>アイテムの種類</th><td>ウェブページ</td></tr>
-<tr><th>題名</th><td>吉野作造とは？</td></tr>
+<tr><th>題名</th><td>吉野 作造～大正デモクラシーの旗手～</td></tr>
 <tr><th>ウェブサイト名</th><td>吉野作造記念館ホームページ</td></tr>
-<tr><th>著者名</th><td>吉野作造記念館（作成者欄を1欄形式に切り替えて入力）</td></tr>
+<tr><th>著者名<span class="how">作成者欄を1欄形式に切り替えて入力</span></th><td>吉野作造記念館</td></tr>
 <tr><th>出版年月日</th><td>（空欄）</td></tr>
 <tr><th>URL</th><td>https://www.yoshinosakuzou.info/blank-22</td></tr>
 <tr><th>アクセス日時</th><td>2026-07-28</td></tr>
@@ -444,14 +531,16 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
     <div class="output">
       <div class="panel-label">出力される形</div>
       <p class="out-label">文献リスト</p>
-      <p class="bib">吉野作造記念館，2026，「吉野作造とは？」，吉野作造記念館ホームページ，（2026年7月28日取得，https://www.yoshinosakuzou.info/blank-22）．</p>
+      <p class="bib">吉野作造記念館，2026，「吉野 作造～大正デモクラシーの旗手～」，吉野作造記念館ホームページ，（2026年7月28日取得，https://www.yoshinosakuzou.info/blank-22）．</p>
       <p class="out-label">本文中の引用</p>
       <p class="cite">（吉野作造記念館 2026）</p>
       
     </div>
   </div>
   
-  <p class="note">ポイント: 「アクセス日時」（アクセスした日）を必ず入れてください。「出版年月日」欄が空のときは、アクセス日時の年が年の位置に入ります（規定どおりの動きです）。原稿を仕上げたあとにアクセス日時を更新すると本文の（著者 年）が変わってしまうので、仕上げのあとは触らないでください。学会や大学などの機関が作成者の場合は、名前のすぐ右にある四角いアイコン（その右に ⊖ ⊕ ⋯ が並びます。ツールチップは Switch to Single Field で、日本語版でも英語表示です）を押して1欄形式にし、機関名を入れます。</p>
+  <p class="note">ポイント: 「アクセス日時」（アクセスした日）を必ず入れてください。「出版年月日」欄が空のときは、アクセス日時の年が年の位置に入ります（『スタイルガイド』どおりの動きです）。原稿を仕上げたあとにアクセス日時を更新すると本文の（著者 年）が変わってしまうので、仕上げのあとは触らないでください。</p>
+  <p class="note"><strong>作成者が学会や大学などの機関のとき。</strong>名前のすぐ右にある四角いアイコン（その右に ⊖ ⊕ ⋯ が並びます。ツールチップは Switch to Single Field で、日本語版でも英語表示です）を押して1欄形式にし、機関名を入れます。</p>
+  
 </section>
 
 <section class="card">
@@ -480,6 +569,106 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
   </div>
   
   <p class="note">ポイント: 「ブログ記事」タイプを使います。記事の日付（日まで）を「出版年月日」欄に入れると、記事作成日として出力されます。</p>
+  
+</section>
+
+<section class="card">
+  <h3>オンラインデータベースの統計表（e-Stat など）</h3>
+  <div class="io">
+    <div class="input">
+      <div class="panel-label">Zotero に入力</div>
+      <table><tr><th>アイテムの種類</th><td>データセット</td></tr>
+<tr><th>題名</th><td>在留外国人統計（2025年12月）25-12-t1 在留外国人統計テーブルデータ（国籍・地域別　在留資格別　都道府県別　年齢・性別）</td></tr>
+<tr><th>著者名<span class="how">作成者欄を1欄形式に切り替えて入力</span></th><td>出入国在留管理庁</td></tr>
+<tr><th>出版年月日</th><td>2026</td></tr>
+<tr><th>URL</th><td>https://www.e-stat.go.jp/stat-search/files?layout=dataset&amp;stat_infid=000040472265</td></tr>
+<tr><th>アクセス日時</th><td>2026-08-26</td></tr>
+<tr><th>言語</th><td>ja</td></tr></table>
+    </div>
+    <div class="arrow" aria-hidden="true">&#8594;</div>
+    <div class="output">
+      <div class="panel-label">出力される形</div>
+      <p class="out-label">文献リスト</p>
+      <p class="bib">出入国在留管理庁，2026，「在留外国人統計（2025年12月）25-12-t1 在留外国人統計テーブルデータ（国籍・地域別　在留資格別　都道府県別　年齢・性別）」，（2026年8月26日取得，https://www.e-stat.go.jp/stat-search/files?layout=dataset&#38;stat_infid=000040472265）．</p>
+      <p class="out-label">本文中の引用</p>
+      <p class="cite">（出入国在留管理庁 2026）</p>
+      
+    </div>
+  </div>
+  
+  <p class="note">ポイント: 「データセット」タイプを使います（v1.1 で対応）。題名（データ名）は、『スタイルガイド』の例にならって、調査名・時点・表番号・表の題名をつなげた形で自分で組み立てて入れます。作成者は必ず入れてください（省庁などの機関の場合は、作成者欄を1欄形式に切り替えて機関名を入れます）。「アクセス日時」と URL は両方入れてください（『スタイルガイド』はオンラインデータベースに取得日の記載を求めています。どちらか一方だけだと（取得日，URL）が出ません）。</p>
+  <p class="note"><strong>「フォーマット」欄が書式のスイッチです。</strong>空のままだと、このカードのように「データ名」，（取得日，URL）．の形になります。下のカードのように MRDF と入れると、データファイルの書式に切り替わります。この形では「リポジトリ」欄・「アーカイブ」欄は出力されないので、空のままで構いません。</p>
+  
+</section>
+
+<section class="card">
+  <h3>データアーカイブから借りた和文データ（SSJDA など）</h3>
+  <div class="io">
+    <div class="input">
+      <div class="panel-label">Zotero に入力</div>
+      <table><tr><th>アイテムの種類</th><td>データセット</td></tr>
+<tr><th>題名</th><td>くらしと仕事に関する外国籍市民調査，2018</td></tr>
+<tr><th>著者名<span class="how">作成者欄を1欄形式に切り替えて入力</span></th><td>多文化社会における社会階層研究会</td></tr>
+<tr><th>出版年月日</th><td>2024</td></tr>
+<tr><th>フォーマット</th><td>MRDF</td></tr>
+<tr><th>リポジトリ</th><td>多文化社会における社会階層研究会</td></tr>
+<tr><th>アーカイブ</th><td>東京大学社会科学研究所附属社会調査・データアーカイブ研究センターSSJデータアーカイブ</td></tr>
+<tr><th>言語</th><td>ja</td></tr></table>
+    </div>
+    <div class="arrow" aria-hidden="true">&#8594;</div>
+    <div class="output">
+      <div class="panel-label">出力される形</div>
+      <p class="out-label">文献リスト</p>
+      <p class="bib">多文化社会における社会階層研究会，2024，『くらしと仕事に関する外国籍市民調査，2018』[MRDF]，多文化社会における社会階層研究会，東京大学社会科学研究所附属社会調査・データアーカイブ研究センターSSJデータアーカイブより入手．</p>
+      <p class="out-label">本文中の引用</p>
+      <p class="cite">（多文化社会における社会階層研究会 2024）</p>
+      
+    </div>
+  </div>
+  <div class="must">
+    <strong>データアーカイブの謝辞は別に必要です</strong>
+    『スタイルガイド』は、コンピュータファイルの書式を定めています（4.5.4.2）。実際に『スタイルガイド』で用いられている例は、データアーカイブから入手した調査の個票ファイルで、MRDF（Machine-Readable Data File）です。一方、実際の『社会学評論』掲載論文では、二次分析に用いた個票データを文献リストに載せず、［付記］や［謝辞］に「データ管理委員会の許可を得た」「データアーカイブから個票データの提供を受けた」と書く扱いが一般的だというのが木原の見方です。データアーカイブやデータの寄託者が所定の謝辞文を利用条件として求めていることが多いので、文献リストへの記載とは別に、提供機関が指定する謝辞は必ず書いてください。
+  </div>
+  <p class="note">ポイント: 同じ「データセット」タイプで、「フォーマット」欄に MRDF と入れると、『スタイルガイド』のコンピュータファイル（MRDF）の書式（『ファイル名称』[データ形式]，提供機関名，入手先．）に切り替わります。提供機関はデータを作成して寄託した研究会などで、「リポジトリ」欄に入れます。借りた先のデータアーカイブは「アーカイブ」欄に入れてください。和文では「…より入手」が自動で付くので、アーカイブ欄には機関名だけを入れます。</p>
+  <p class="note"><strong>データ名と年の入れ方。</strong>データ名はデータアーカイブが示す調査名をそのまま入れます（この例では調査年の 2018 が調査名の一部です）。「出版年月日」欄には、この例ではデータアーカイブがデータを公開した年（2024年）を入れています。調査が行われた年は、調査名の一部として題名に残ります。</p>
+  <p class="note"><strong>この書式に取得日はありません。</strong>「URL」欄と「アクセス日時」欄は空のままにするのが『スタイルガイド』どおりの形です。</p>
+  
+</section>
+
+<section class="card">
+  <h3>データアーカイブのデータセット（ICPSR など）</h3>
+  <div class="io">
+    <div class="input">
+      <div class="panel-label">Zotero に入力</div>
+      <table><tr><th>アイテムの種類</th><td>データセット</td></tr>
+<tr><th>題名</th><td>Immigration and Intergenerational Mobility in Metropolitan Los Angeles (IIMMLA), 2004</td></tr>
+<tr><th>著者名</th><td>姓: Rumbaut　名: Rubén G.</td></tr>
+<tr><th>著者名</th><td>姓: Bean　名: Frank D.</td></tr>
+<tr><th>著者名</th><td>姓: Chávez　名: Leo R.</td></tr>
+<tr><th>著者名</th><td>姓: Lee　名: Jennifer</td></tr>
+<tr><th>著者名</th><td>姓: Brown　名: Susan K.</td></tr>
+<tr><th>著者名</th><td>姓: DeSipio　名: Louis</td></tr>
+<tr><th>著者名</th><td>姓: Zhou　名: Min</td></tr>
+<tr><th>出版年月日</th><td>2008</td></tr>
+<tr><th>フォーマット</th><td>MRDF</td></tr>
+<tr><th>リポジトリ</th><td>Inter-university Consortium for Political and Social Research</td></tr>
+<tr><th>リポジトリの所在</th><td>Ann Arbor, MI</td></tr></table>
+    </div>
+    <div class="arrow" aria-hidden="true">&#8594;</div>
+    <div class="output">
+      <div class="panel-label">出力される形</div>
+      <p class="out-label">文献リスト</p>
+      <p class="bib">Rumbaut, Rubén G., Frank D. Bean, Leo R. Chávez, Jennifer Lee, Susan K. Brown, Louis DeSipio and Min Zhou, 2008, <i>Immigration and Intergenerational Mobility in Metropolitan Los Angeles (IIMMLA), 2004</i>[MRDF], Ann Arbor, MI: Inter-university Consortium for Political and Social Research.</p>
+      <p class="out-label">本文中の引用</p>
+      <p class="cite">（Rumbaut et al. 2008）</p>
+      
+    </div>
+  </div>
+  
+  <p class="note">ポイント: 同じ「データセット」タイプで、「フォーマット」欄に MRDF と入れると、『スタイルガイド』のコンピュータファイル（MRDF）の書式（ファイル名称[データ形式]，所在地: 提供機関名，所在地: 入手先）に切り替わります。提供機関は「リポジトリ」欄、その所在地は「リポジトリの所在」欄に入れます。和文のデータの入れ方は1つ上のカードを見てください。</p>
+  <p class="note"><strong>提供機関と入手先が同じときは、「アーカイブ」欄を空にします。</strong>『スタイルガイド』の書式は提供機関と入手先の2つを並べる形ですが、この例の ICPSR のように同じ機関が両方を兼ねることがあります。両方の欄に同じ機関名を入れると、同じ名前が2回出ます。提供機関と入手先が別のときは、入手先を「アーカイブ」欄に、その所在地を「アーカイブ番号」欄に入れてください。</p>
+  <p class="note"><strong>この書式に取得日はありません。</strong>オンラインデータベースの統計表と違い、「URL」欄と「アクセス日時」欄を空にしておくと、このカードのように『スタイルガイド』どおりの形で出力されます。DOI も示したい場合だけ、https://doi.org/… の形の URL と「アクセス日時」の両方を入れると、末尾に（取得日，DOI）が付きます（『スタイルガイド』に DOI の扱いの定めはないため、入力したときに限り取得日と URL の書式に準じて出す本スタイルの設計です。『スタイルガイド』の型にはない追加です）。「種類」欄と「バージョン」欄は出力されません。</p>
+  
 </section>
 
 <h2>自動でやってくれること</h2>
@@ -493,17 +682,29 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 <li><strong>並び順</strong>: 同じ著者のなかでは 単著 → 単独の編書 → 共著 → 共編書 の順、同じカテゴリーのなかでは年の順に並びます。</li>
 </ul>
 
+<h2 id="names">本文中で研究者名に言及するとき</h2>
+<p>このスタイルが自動で整形するのは、（著者名 出版年）の形の文献注と、文献リストだけです。「ロバート・K. マートンは……と論じた（Merton 1957=2024）」のように<strong>地の文で研究者の名前を出す書き方</strong>では、名前の部分は自分の文章として書くことになり、スタイルは関与しません。そこで、『スタイルガイド』3.1（研究者名の表記）を自分で守る必要があります。要点は次の3つです。</p>
+<ul>
+<li><strong>初出時はフルネーム、2度目からは姓だけ</strong>で書きます（冒頭の例文が初出の形で、2度目からは「マートンは……」となります。同じ論文の中で同姓の別の論者に言及する場合は、2度目以降もフルネーム）。氏名に敬称は付けません。</li>
+<li>外国人研究者のフルネームの表記は、カタカナ（カール・マルクス／K. マルクス）でもアルファベット（Karl Marx／K. Marx）でも、名前をイニシャルに省略してもかまいませんが、<strong>1つの論文の中では4通りのうちどれかに統一</strong>します。</li>
+<li>本文中では原則として<strong>ファーストネーム→ラストネームの順</strong>で書きます（文献リストの姓-名順とは逆です）。『スタイルガイド』の言い方では、氏名の表記法は民族によってさまざまなので、<strong>初出時は日常的に使用されている語順</strong>で書けばよく、日本人名は姓-名順のままで構いません。</li>
+</ul>
+<p>Zotero の操作としては、地の文に名前を書いたときは、引用の挿入時にそのアイテムをクリックして<strong>「著者名を省略」</strong>にチェックを入れると、（出版年）だけが挿入されます。なお、丸カッコ内の文献注の著者名は初出でも姓だけでよく（『スタイルガイド』3.2）、同じ姓の著者の区別は上の「自動でやってくれること」のとおりスタイルが処理します。</p>
+
 <h2 id="faq">よくある失敗と直し方</h2>
 <table class="faq">
 <tr><th>症状</th><th>原因</th><th>直し方</th></tr>
-<tr><td>Word で手直しした文献リストが元に戻ってしまう</td><td>Zotero のフィールドのまま書き換えている</td><td>原稿が固まってから Zotero タブの「Unlink Citations」で連結を切り、そのあとで直す</td></tr>
 <tr><td>和文の本なのに、英語文献のようなカンマ区切り・書名イタリックで出る</td><td>「言語」欄が空、または「日本語」と書いてある</td><td>言語欄に <code>ja</code> と入力</td></tr>
+<tr><td>訳書を入力したいのに「Original Date」欄が見当たらない</td><td>Zotero が古い（この欄は 7.0.31 で追加されました）。または、アイテムの種類が「書籍」「書籍の章」以外になっている</td><td>Zotero 本体を 7.0.32（2026年1月14日公開）以降に更新する（7.0.31〈2026年1月12日公開〉では欄は出ますが、引用には反映されません）。この欄があるのは「書籍」と「書籍の章」だけなので、アイテムの種類もあわせて確認する</td></tr>
+<tr><td>訳書の年が「原著年=訳書年」の形にならない</td><td>原著年が「Original Date」欄に入っていない、または翻訳者名が作成者に入っていない</td><td>両方入れる（訳書カードを参照）</td></tr>
+<tr><td>訳書が2部形式（原典の書誌＋丸カッコ内に和訳の書誌）で出ない</td><td>原題・Original Date・著者・翻訳者名のどれかが入っていない</td><td>「その他」欄に「Original Title: 原題」の行を書き、Original Date・Original Publisher・Original Place も入れる（訳書カードを参照）</td></tr>
+<tr><td>Word で手直しした文献リストが元に戻ってしまう</td><td>Zotero のフィールドのまま書き換えている</td><td>原稿が固まってから Zotero タブの「Unlink Citations」で連結を切り、そのあとで直す</td></tr>
 <tr><td>著者名が「香 佐藤」の順になる、姓名の間に変な区切りが出る</td><td>姓と名を1つの欄にまとめて入れている</td><td>名前のすぐ右にある四角いアイコン（ツールチップは Switch to Two Fields）を押して2欄形式にし、姓と名を分ける</td></tr>
 <tr><td>同じ著者・同じ年なのに 2022a / 2022b が付かない</td><td>実は同じアイテムを2回引用している。または2つのアイテムで著者名の入力形式が違う（Tate / T. など）</td><td>引用をクリックして中身を確認。2つのアイテムの作成者欄を同じ形式に揃える</td></tr>
 <tr><td>ウェブページの年が n.d. になる</td><td>「アクセス日時」が入っていない</td><td>アクセス日時（アクセスした日）を入力。出版年月日欄が空でもアクセス日時の年が使われます</td></tr>
 <tr><td>紙で読んだ本や論文に（URL）が付いてしまう</td><td>アクセス日時が入っている</td><td>紙媒体で利用した文献の「アクセス日時」を消す（URL だけなら付きません）</td></tr>
-<tr><td>訳書の年が「原著年=訳書年」の形にならない</td><td>原著年が「Original Date」欄に入っていない、または翻訳者名が作成者に入っていない</td><td>両方入れる（訳書カードを参照）</td></tr>
-<tr><td>「第2版」の位置がおかしい</td><td>「版」欄に入れている</td><td>規定どおり、書名の欄に「書名 第2版」と半角スペースで併記する</td></tr>
+<tr><td>データセットの（取得日，URL）が出ない</td><td>「アクセス日時」と「URL」のどちらか一方しか入っていない</td><td>両方入れる（片方だけだとどちらも出力されません）。なお MRDF 書式（データアーカイブのデータファイル）に取得日はないので、そちらでは両欄を空にするのが『スタイルガイド』どおりです</td></tr>
+<tr><td>「第2版」の位置がおかしい</td><td>「版」欄に入れている</td><td>『スタイルガイド』どおり、書名の欄に「書名 第2版」と半角スペースで併記する</td></tr>
 </table>
 
 <div class="backmatter">
@@ -520,8 +721,8 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 
 <h2 id="dev">開発・検証と利用上の注意</h2>
 <p>本版の編集・点検は、木原が Claude Code と Codex を補助的に用いて行いました。もとにしたスタイルへの改変（コードの削除・加筆・修正）は、すべて木原によるものです。もとにしたスタイルの作者は、本版の改変や内容には関与していません。修正にあたっては、試行版を湘南藤沢キャンパスの学生に試用してもらい、寄せられた意見や、利用中に明らかになった問題点を反映しました。協力してくださった学生の皆さんに感謝します。</p>
-<p>出力書式は、『社会学評論スタイルガイド』第3版の該当規定と照合し、macOS 環境の Zotero 上で複数回検証しています。規定の解釈と、それにもとづく実装上の最終判断は、木原が行っています。このページの出力例は、訳書の「手で直した後の形」として示す1行を除き、掲載した入力内容を Zotero と同じ引用処理エンジン（citeproc-js）で本スタイルにより処理した実際の結果です。</p>
-<p>本スタイルはβ版です。すべての文献種別や入力方法に完全に対応しているわけではなく、未発見の不具合や誤りが残っている可能性があります。原稿に出力された引用および文献リストが規定に適合しているかは、利用者自身で必ず最終確認してください。詳しい仕様と、現時点で規定どおりに出力できない箇所の一覧は、<a href="https://github.com/tatekihara/jss-csl-zotero">配布ページの README</a>を参照してください。</p>
+<p>出力書式は、『スタイルガイド』の該当箇所と照合し、macOS 環境の Zotero 上で複数回検証しています。『スタイルガイド』の解釈と、それにもとづく実装上の最終判断は、木原が行っています。このページの出力例は、手直しの見本として示す2行（訳書カードの破線ボックスでカンマ1文字を手で足した1行と、翻訳論文カードの破線ボックスで『スタイルガイド』の2部形式に手で書き直した1行）を除き、掲載した入力内容を Zotero と同じ引用処理エンジン（citeproc-js）で本スタイルにより処理した実際の結果です。</p>
+<p>本スタイルはβ版です。すべての文献種別や入力方法に完全に対応しているわけではなく、未発見の不具合や誤りが残っている可能性があります。原稿に出力された引用および文献リストが『スタイルガイド』に適合しているかは、利用者自身で必ず最終確認してください。詳しい仕様と、『スタイルガイド』と異なる・注意が必要な箇所の一覧は、<a href="https://github.com/tatekihara/jss-csl-zotero">配布ページの README</a>を参照してください。</p>
 
 <h2 id="links">リンク</h2>
 <ul class="links">
