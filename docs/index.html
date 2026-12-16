@@ -181,6 +181,20 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
      ダッシュボード: https://jss-csl.goatcounter.com -->
 <script data-goatcounter="https://jss-csl.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<!-- アクセス解析（Google Analytics 4）。GoatCounter と並行して計測する。2026-12-16 設置。
+     tatekihara.github.io で開いたときだけ読み込む。 -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (location.hostname === 'tatekihara.github.io') {
+  gtag('js', new Date());
+  gtag('config', 'G-X6ZHH6K1D7');
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-X6ZHH6K1D7';
+  document.head.appendChild(gaScript);
+}
+</script>
 </head>
 <body>
 <main>
