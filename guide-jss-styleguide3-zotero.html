@@ -174,6 +174,62 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 /* 注意書きの中の箇条書き（更新のお知らせの変更点） */
 .must ul { margin: .55rem 0; padding-left: 1.3rem; }
 .must li { margin-bottom: .35rem; }
+/* 更新情報: 版ごとに見出しと番号の文字色だけを変える。本文の印 .ver も同じ色 */
+:root { --v12: #0b6158; --v11: #7b3f61; }
+@media (prefers-color-scheme: dark) { :root { --v12: #7accbd; --v11: #d9a3bf; } }
+.v12 { --v: var(--v12); }
+.v11 { --v: var(--v11); }
+.updates { border: 3px solid var(--v); background: var(--panel); padding: 1.3rem 1.5rem 1.4rem; margin: 0 0 2.5rem; }
+.updates h2 { margin: 0 0 .7rem; padding: 0; border: 0; font-size: 1.5rem; color: var(--v); }
+.updates > p { margin: 0; }
+.update h3 { color: var(--v); margin: 1.5rem 0 .5rem; font-size: 1.12rem; }
+.update.v11 { border-top: 1px solid var(--line); margin-top: 1.4rem; }
+.update.v11 h3 { margin-top: 1.1rem; }
+.update ol { margin: 0; padding-left: 1.6rem; }
+.update li { margin-bottom: .4rem; }
+.update li::marker { color: var(--v); font-weight: 600; }
+.update code { background: var(--code-bg); padding: .05em .35em; font-size: .9em; }
+.update .note { margin-top: .6rem; }
+.ver { color: var(--v); font-size: .82rem; font-weight: 400; letter-spacing: 0; }
+@media (max-width: 640px) { .updates { padding: 1rem 1rem 1.1rem; } }
+
+
+/* ---- テーマ e: 慶應義塾の配色（c からの差分） ---- */
+:root {
+  color-scheme: light dark;
+  --keio-yellow: #f1c400;
+  --bg: #ffffff; --line: #d3d7e0;
+  --accent: #001e62; --accent-soft: #eef1f7;
+  --warn-bg: #f6f7fa; --warn-line: #001e62; --code-bg: #eef1f7;
+  --v12: #c63527; --v11: #001e62;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e6e8ee; --muted: #a9afbd;
+    --bg: #12151d; --line: #383f50; --panel: #191d28;
+    --accent: #a9bdf0; --accent-soft: #232a3b;
+    --warn-bg: #1e2331; --warn-line: #a9bdf0; --code-bg: #262d3f;
+    --v12: #f2917f; --v11: #a9bdf0;
+  }
+}
+header.top { border-bottom: 4px solid var(--keio-yellow); }
+.updates { border-color: var(--accent); }
+.updates h2 { color: var(--accent); }
+
+
+/* ---- テーマ f: 冒頭の鴨（e からの差分） ---- */
+header.top { padding-bottom: 0; }
+.ducks { display: block; width: 304px; max-width: 100%; height: auto; margin: .6rem 0 0 auto; }
+.ducks .parent { fill: var(--accent); }
+.ducks .wing { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; }
+.ducks .chick { fill: var(--keio-yellow); }
+.ducks .chick-wing { fill: none; stroke: #b98f00; stroke-width: 2.4; stroke-linecap: round; }
+.ducks .bill { fill: #c63527; }
+.ducks .leg { fill: none; stroke: #c63527; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ducks .eye { fill: var(--bg); }
+.ducks .chick-eye { fill: #1b1b1b; }
+.ducks .bubble { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.ducks .cry { font: 700 21px "SFMono-Regular", Menlo, Consolas, monospace; fill: var(--v12); text-anchor: middle; }
 
 </style>
 </head>
@@ -182,23 +238,40 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 
 <header class="top">
 <h1>社会学評論スタイル（非公式）Zotero 使い方ガイド</h1>
-<p class="lead"><strong>.csl ファイル v1.1 対応版</strong>（2026年8月27日更新）</p>
+<p class="lead"><strong>.csl ファイル v1.2 対応版</strong>（2026年12月23日更新）</p>
 <p class="lead"><strong>このZotero用のcslスタイルは、日本社会学会が公式に提供または承認したものではありません。</strong>『社会学評論スタイルガイド』第3版を参照して木原盾/Tate KIHARA（慶應義塾大学）が湘南藤沢キャンパスでの教育目的に作成した非公式のスタイルで、CC BY-SA 3.0ライセンスに従い公開しているものです。他の方の利用は妨げませんが、各自の責任で使ってください。</p>
 <nav class="toc">
-<a href="#about">Zotero と CSL について</a><a href="#styleguide">スタイルガイドについて</a><a href="#install">ダウンロードとインストール</a><a href="#must">必ず守る2点</a><a href="#types">文献タイプ別の入力と出力</a><a href="#names">本文中の言及</a><a href="#faq">よくある失敗</a><a href="#credits">クレジット</a><a href="#dev">開発・検証と注意</a><a href="#links">リンク</a>
+<a href="#updates">更新情報</a><a href="#about">Zotero と CSL について</a><a href="#ai">AI と Zotero</a><a href="#styleguide">スタイルガイドについて</a><a href="#install">ダウンロードとインストール</a><a href="#must">必ず守る2点</a><a href="#types">文献タイプ別の入力と出力</a><a href="#names">本文中の言及</a><a href="#faq">よくある失敗</a><a href="#credits">クレジット</a><a href="#dev">開発・検証と注意</a><a href="#links">リンク</a>
 </nav>
+<svg class="ducks" viewBox="0 0 304 74" aria-hidden="true" focusable="false"><g transform="translate(0 46.4) scale(.55)"><path class="chick" d="M3 21C9 25 15 23 21 21C27 19 33 21 35 18C32 11 36 3 44 3C52 3 56 9 54 15C53 19 50 21 50 26C50 36 41 40 28 40C13 40 4 33 3 21Z"/><path class="bill" d="M54 7.5C56.5 10 60 11.2 64.5 10.8C67.5 10.6 67.8 14.2 64.8 15.2C60.5 16.7 56.5 16.8 53 16Z"/><circle class="chick-eye" cx="47" cy="10" r="2.2"/><path class="chick-wing" d="M16 28C22 33 31 33 37 27"/><path class="leg" d="M24 40L22 48H28M35 39L37 48H43"/></g><g transform="translate(42 46.4) scale(.55)"><path class="chick" d="M3 21C9 25 15 23 21 21C27 19 33 21 35 18C32 11 36 3 44 3C52 3 56 9 54 15C53 19 50 21 50 26C50 36 41 40 28 40C13 40 4 33 3 21Z"/><path class="bill" d="M54 7.5C56.5 10 60 11.2 64.5 10.8C67.5 10.6 67.8 14.2 64.8 15.2C60.5 16.7 56.5 16.8 53 16Z"/><circle class="chick-eye" cx="47" cy="10" r="2.2"/><path class="chick-wing" d="M16 28C22 33 31 33 37 27"/><path class="leg" d="M24 40L22 48H28M35 39L37 48H43"/></g><g transform="translate(84 46.4) scale(.55)"><path class="chick" d="M3 21C9 25 15 23 21 21C27 19 33 21 35 18C32 11 36 3 44 3C52 3 56 9 54 15C53 19 50 21 50 26C50 36 41 40 28 40C13 40 4 33 3 21Z"/><path class="bill" d="M54 7.5C56.5 10 60 11.2 64.5 10.8C67.5 10.6 67.8 14.2 64.8 15.2C60.5 16.7 56.5 16.8 53 16Z"/><circle class="chick-eye" cx="47" cy="10" r="2.2"/><path class="chick-wing" d="M16 28C22 33 31 33 37 27"/><path class="leg" d="M24 40L22 48H28M35 39L37 48H43"/></g><g transform="translate(130 24.5)"><path class="parent" d="M3 21C9 25 15 23 21 21C27 19 33 21 35 18C32 11 36 3 44 3C52 3 56 9 54 15C53 19 50 21 50 26C50 36 41 40 28 40C13 40 4 33 3 21Z"/><path class="bill" d="M54 7.5C56.5 10 60 11.2 64.5 10.8C67.5 10.6 67.8 14.2 64.8 15.2C60.5 16.7 56.5 16.8 53 16Z"/><circle class="eye" cx="47" cy="10" r="2.2"/><path class="wing" d="M16 28C22 33 31 33 37 27"/><path class="leg" d="M24 40L22 48H28M35 39L37 48H43"/></g><path class="bubble" d="M224 4H284A18 18 0 0 1 284 40H230L202 45L212 32A18 18 0 0 1 224 4Z"/><text class="cry" x="254" y="29">ja</text></svg>
 </header>
 
-<div class="must update-notice">
-<strong>以前の版（v1.0-beta、2026年7月29日公開）をお使いの方へ: v1.1 をダウンロードして入れ直してください</strong>
-新しい .csl ファイルを<a href="https://github.com/tatekihara/jss-csl-zotero/releases/latest">リリースページ</a>からダウンロードし、<a href="#install">ダウンロードとインストール</a>の「2. 社会学評論スタイル（.csl ファイル）を追加する」と同じ操作で追加するだけで更新できます。スタイルの ID が同じなので、古い版は自動で置き換わり、Zotero のライブラリや作成中の原稿はそのまま使えます。v1.1 の変更点は次のとおりです。
-<ul>
-<li>訳書の文献リストを『スタイルガイド』の2部形式（原典の書誌＋丸カッコ内に和訳の書誌）で出せるようになりました。原典の情報を入力したときだけ切り替わり、入れなければ従来どおりの形のままです。</li>
-<li>データセット・統計表の引用に対応しました。e-Stat などのオンラインデータベースと、ICPSR・SSJDA などのデータファイル（MRDF）の2つの書式が出ます。</li>
-<li>訳書の本文中の引用で、原著者が複数のときの連結を変えました。（Brown and Lauder 2006=2012）のように and でつなぎ、3名以上のときは筆頭著者だけを出して et al. を付けます。</li>
-<li>この使い方ガイドに「本文中で研究者名に言及するとき」の節を追加しました。</li>
-</ul>
-なお、訳書で使う「Original Date」欄には Zotero 7.0.32（2026年1月14日公開）以降が必要です。この欄は 7.0.31（2026年1月12日公開）で追加され、7.0.32 で引用に反映されるようになりました。欄が見当たらない場合は Zotero 本体を更新してください。
+<div class="updates v12">
+<h2 id="updates">更新情報</h2>
+<p><strong>v1.1 または v1.0-beta をお使いの方は、v1.2 に更新してください。</strong><a href="https://github.com/tatekihara/jss-csl-zotero/releases/latest">リリースページ</a>から .csl ファイルをダウンロードし、<a href="#install">ダウンロードとインストール</a>の2と同じ手順で追加してください。古い版は自動で置き換わり、Zotero のライブラリには影響しません。執筆中の原稿では、以下に該当する文献の表記が変わります。</p>
+
+<section class="update v12">
+<h3>v1.1 → v1.2 の変更点（2026年12月23日公開）</h3>
+<ol>
+<li>de Vries や van Tubergen のように前置詞のつく欧文の姓を、「Vries, de」ではなく「de Vries」と表記します。文献リストではそれぞれ D と V の位置に並びます。</li>
+<li>筆頭著者が同じ共著を、出版年順に並べます。v1.1 では、著者の人数が少ない順に並んでいました。</li>
+<li>筆頭著者と出版年が同じ3名以上の共著を、本文中では（Aほか 2020a）（Aほか 2020b）と表記します。v1.1 では（A・B・C・ほか 2020）となることがありました。</li>
+<li>原著者の姓が同じ訳書を複数引用したとき、本文中では原著者を姓とイニシャルで表記します。v1.1 ではフルネームでした。</li>
+<li>「言語」欄に大文字で JA と入力した文献も、和文書式で出力します。ただし、木原が Word で動作を確認しているのは小文字の <code>ja</code> だけなので、できるだけ <code>ja</code> と入力することをお勧めします。</li>
+</ol>
+<p class="note">更新後に原稿で確認していただきたい点は、<a href="https://github.com/tatekihara/jss-csl-zotero">README</a> の「更新情報」に書いています。</p>
+</section>
+
+<section class="update v11">
+<h3>v1.0-beta → v1.1 の変更点（2026年8月27日公開）</h3>
+<ol>
+<li>訳書の文献リストを、『スタイルガイド』の2部形式（原典の書誌＋丸カッコ内に和訳の書誌）で出力できるようにしました。原典の情報を入力しない場合は、従来の形のままです。</li>
+<li>データセット・統計表に対応しました。e-Stat などのオンラインデータベースと、ICPSR・SSJDA などのデータファイル（MRDF）の2つの書式があります。</li>
+<li>訳書の原著者が複数いる場合、本文中では（Brown and Lauder 2006=2012）のように and でつなぎます。3名以上の場合は、筆頭著者に et al. を付けます。</li>
+<li>このガイドに「<a href="#names">本文中で研究者名に言及するとき</a>」の節を追加しました。</li>
+</ol>
+<p class="note">訳書で使う「Original Date」欄には Zotero 7.0.32（2026年1月14日公開）以降が必要です。この欄は 7.0.31（2026年1月12日公開）で追加され、7.0.32 で引用に反映されるようになりました。欄が見当たらない場合は Zotero 本体を更新してください。</p>
+</section>
 </div>
 
 <h2>はじめに</h2>
@@ -211,6 +284,10 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 <p>Zoteroは、無料の文献管理ソフトです。ウェブページや論文から書誌情報を取り込み、ライブラリに保存しておくことで、原稿中の引用と文献リストを自動で作成できます。</p>
 <p>引用や文献リストの書式を定めるのが、CSL（Citation Style Language）ファイルです。拡張子が <code>.csl</code> のファイルごとに1つの書式が設定されており、Zoteroで使用するスタイルを切り替えるだけで、投稿先に応じた書式に変更できます。</p>
 <p>「社会学評論スタイル」はZoteroに標準搭載されていないため、ここで配布する .csl ファイルを追加して使用します。追加は初回のみで、その後はスタイル一覧から選択できます。</p>
+
+<h2 id="ai">AI があるのに、なぜ Zotero を使うのか</h2>
+<p>AI の文献に関する誤りは2026年12月時点のフロンティアモデルではだいぶ減りましたが、AI の確率的な性質は根本的には変わりません（AI の強みの源でもあり、逆に間違いを起こす確率もここから来ます）。Zotero は決定論的に動きます。ライブラリに保存した記録を、決まった規則どおりに出力します。そのため、文献が増えても書式が揺れず、誤りが見つかれば、元の記録を1か所直して原稿全体に反映できます。AI と組み合わせて使う場合にも、書誌情報の管理ソフトウェアとして有用だと考えています。</p>
+<p>ただし、保存した記録が誤っていれば、誤ったまま出力されます。AI で文献を探した場合も、実在することを確かめたうえで、出版社や J-STAGE などのページや DOI、ISBN から Zotero に取り込み、原本と照合してください。いずれにせよ、引用する際は孫引き（ほかの文献に引用されている内容を、原典を見ずに引用すること）をせずに自分でしっかりと読んで確認・理解したものだけ引用してください。</p>
 
 <h2 id="styleguide">『社会学評論スタイルガイド』について</h2>
 <p>『社会学評論スタイルガイド』は、日本社会学会編集委員会が作成した論文執筆の手引きで、本文中の引用や参考文献の書式を定めています。現行の第3版は、日本社会学会のウェブサイトで全文が公開されています（<a href="https://jss-sociology.org/bulletin/guide/">https://jss-sociology.org/bulletin/guide/</a>）。『社会学評論』への投稿に限らず、社会学論文で広く用いられており、木原研究会で日本語の卒業プロジェクトや修士論文を書く場合も、この書式に従うことを求めます。</p>
@@ -239,7 +316,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 <h2 id="must">最初に: この2つだけは必ず</h2>
 
 <div class="must">
-<strong>1. 和文文献の「言語」欄に必ず <code>ja</code> と入れる</strong>
+<strong>1. 和文文献の「言語」欄に必ず半角小文字で <code>ja</code> と入れる</strong>
 このスタイルは「言語」欄が <code>ja</code> のとき和文書式に切り替わります。和文文献なのに言語欄が空だったり「日本語」と入っていたりすると、その文献はまるごと英語書式（カンマ区切り・書名イタリック）で出てしまいます。Zotero が自動で取り込んだアイテムは要注意です。英語文献は言語欄が空のままで構いません（英語書式が既定のため。<code>en</code> と入れても同じです）。
 </div>
 
@@ -371,7 +448,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 </section>
 
 <section class="card">
-  <h3>訳書（翻訳された本）</h3>
+  <h3>訳書（翻訳された本）<span class="ver v11">（v1.1 で2部形式に対応）</span></h3>
   <div class="io">
     <div class="input">
       <div class="panel-label">Zotero に入力</div>
@@ -573,7 +650,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 </section>
 
 <section class="card">
-  <h3>オンラインデータベースの統計表（e-Stat など）</h3>
+  <h3>オンラインデータベースの統計表（e-Stat など）<span class="ver v11">（v1.1 で対応）</span></h3>
   <div class="io">
     <div class="input">
       <div class="panel-label">Zotero に入力</div>
@@ -602,7 +679,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 </section>
 
 <section class="card">
-  <h3>データアーカイブから借りた和文データ（SSJDA など）</h3>
+  <h3>データアーカイブから借りた和文データ（SSJDA など）<span class="ver v11">（v1.1 で対応）</span></h3>
   <div class="io">
     <div class="input">
       <div class="panel-label">Zotero に入力</div>
@@ -636,7 +713,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 </section>
 
 <section class="card">
-  <h3>データアーカイブのデータセット（ICPSR など）</h3>
+  <h3>データアーカイブのデータセット（ICPSR など）<span class="ver v11">（v1.1 で対応）</span></h3>
   <div class="io">
     <div class="input">
       <div class="panel-label">Zotero に入力</div>
@@ -674,15 +751,17 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 <h2>自動でやってくれること</h2>
 <p>次のことは自分で書く必要がありません。スタイルが自動で処理します。</p>
 <ul>
-<li><strong>同じ著者・同じ年の区別</strong>: 2022a, 2022b が本文中の引用と文献リストの両方に付き、2件目以降の氏名は ―――― に置き換わります。<br><p class="bib">Kihara, Tate, 2022a, “The Life Course Origins of the Immigrant Advantage? Parental Nativity, Parental Education, and Academic Achievement Gaps From Kindergarten to High School in the United States,” <i>International Migration Review</i>, 56(2): 463-98.</p>
+<li><strong>同じ著者・同じ年の区別</strong>: 2022a, 2022b が本文中の引用と文献リストの両方に付きます。直前の文献と著者が全員同じなら、氏名は ―――― に置き換わります。<br><p class="bib">Kihara, Tate, 2022a, “The Life Course Origins of the Immigrant Advantage? Parental Nativity, Parental Education, and Academic Achievement Gaps From Kindergarten to High School in the United States,” <i>International Migration Review</i>, 56(2): 463-98.</p>
 <p class="bib">――――, 2022b, “Socioeconomic Selectivity of Japanese Migration to the Continental United States during the Age of Mass Migration,” <i>Journal of Ethnic and Migration Studies</i>, 48(11): 2577-600.</p>
 <p class="cite">（Kihara 2022a, 2022b）</p>
 <span class="note-inline">同じ年のなかでどちらが a になるかは、「出版年月日」欄に月まで入れてあれば早い順、なければタイトル順で決まります。刊行順にしたい場合は月まで入力してください。</span></li>
 <li><strong>同じ姓の著者の区別</strong>: 同じ姓の著者が複数いると、本文中の引用が自動でフルネーム（和文）や姓＋イニシャル（英語）に展開されます。</li>
-<li><strong>並び順</strong>: 同じ著者のなかでは 単著 → 単独の編書 → 共著 → 共編書 の順、同じカテゴリーのなかでは年の順に並びます。</li>
+<li><strong>並び順</strong>: 同じ著者のなかでは 単著 → 単独の編書 → 共著 → 共編書 の順、同じカテゴリーのなかでは年の順に並びます。<span class="ver v12">（v1.2 で変更）</span></li>
+<li><strong>3名以上の共著</strong>: 本文中では（筆頭著者ほか 出版年）、英語文献の場合は（筆頭著者 et al. 出版年）と表記します。<span class="ver v12">（v1.2 で変更）</span></li>
+<li><strong>前置詞つきの欧文の姓</strong>: de Vries は D、van Tubergen は V の位置に並びます。前置詞は「名」ではなく「姓」の欄に入れてください。<span class="ver v12">（v1.2 で変更）</span></li>
 </ul>
 
-<h2 id="names">本文中で研究者名に言及するとき</h2>
+<h2 id="names">本文中で研究者名に言及するとき<span class="ver v11">（v1.1 で追加）</span></h2>
 <p>このスタイルが自動で整形するのは、（著者名 出版年）の形の文献注と、文献リストだけです。「ロバート・K. マートンは……と論じた（Merton 1957=2024）」のように<strong>地の文で研究者の名前を出す書き方</strong>では、名前の部分は自分の文章として書くことになり、スタイルは関与しません。そこで、『スタイルガイド』3.1（研究者名の表記）を自分で守る必要があります。要点は次の3つです。</p>
 <ul>
 <li><strong>初出時はフルネーム、2度目からは姓だけ</strong>で書きます（冒頭の例文が初出の形で、2度目からは「マートンは……」となります。同じ論文の中で同姓の別の論者に言及する場合は、2度目以降もフルネーム）。氏名に敬称は付けません。</li>
@@ -704,6 +783,7 @@ dl.credits dd { margin: 0; overflow-wrap: anywhere; }
 <tr><td>ウェブページの年が n.d. になる</td><td>「アクセス日時」が入っていない</td><td>アクセス日時（アクセスした日）を入力。出版年月日欄が空でもアクセス日時の年が使われます</td></tr>
 <tr><td>紙で読んだ本や論文に（URL）が付いてしまう</td><td>アクセス日時が入っている</td><td>紙媒体で利用した文献の「アクセス日時」を消す（URL だけなら付きません）</td></tr>
 <tr><td>データセットの（取得日，URL）が出ない</td><td>「アクセス日時」と「URL」のどちらか一方しか入っていない</td><td>両方入れる（片方だけだとどちらも出力されません）。なお MRDF 書式（データアーカイブのデータファイル）に取得日はないので、そちらでは両欄を空にするのが『スタイルガイド』どおりです</td></tr>
+<tr><td>和文の本に「第1版」と出る</td><td>「版」欄に 1 が入っている</td><td>初版の場合は「版」欄を空にする</td></tr>
 <tr><td>「第2版」の位置がおかしい</td><td>「版」欄に入れている</td><td>『スタイルガイド』どおり、書名の欄に「書名 第2版」と半角スペースで併記する</td></tr>
 </table>
 

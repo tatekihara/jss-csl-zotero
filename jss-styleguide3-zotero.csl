@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="minimal">
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="minimal" demote-non-dropping-particle="never">
   <!--
     社会学評論スタイルガイド（第3版）準拠
     Zotero 対応版（非公式 / unofficial）
@@ -24,6 +24,12 @@
     citeproc-js and in Zotero 9.
     
     USAGE: Set the Language field to ja (or ja-JP) for Japanese items.
+    Uppercase JA / Ja is also accepted: locale matching is case-sensitive,
+    so the layouts list these spellings explicitly. The Japanese-layout
+    name macros set name-as-sort-order="all" and sort-separator so that
+    Latin-script names come out as they do with lowercase ja (citeproc-js
+    treats only lowercase ja as Japanese when it orders names). Testing is
+    done with lowercase ja.
     English items may be left blank (the default layout is the English
     one); en / en-US produce identical output. Do NOT write Japanese or
     English as words. Any value other than a ja code falls back to the
@@ -77,6 +83,11 @@
     rendered. A DOI can be given as a https://doi.org/ URL in the URL
     field.
 
+    NAME PARTICLES: Family names with a lowercase particle (de Vries, van
+    Tubergen) keep the particle in front in both the list and the citations,
+    and are sorted by the particle (de Vries under D). The style guide
+    has no rule on particles, so this is a design decision of this style.
+
     NOTE: Webpages and blog posts with an empty Date field show the
     year of the Accessed date in the year slot (style guide sec. 3.8.1(2),
     p.15; the printed examples are in sec. 4.5.3, p.29).
@@ -104,7 +115,7 @@
     <category citation-format="author-date"/>
     <category field="sociology"/>
     <summary>日本社会学会が公式に提供するスタイルではありません（unofficial）。『社会学評論スタイルガイド』第3版に準拠した有志による引用スタイルで、標準の Zotero に対応（Zotero 9 で動作確認）。日英混在文献リストに対応。Unofficial style, not endorsed by the Japan Sociological Society. Originally developed as a CSL-M style for Juris-M by Lewis and Sato, adapted for standard Zotero by Kihara.</summary>
-    <updated>2026-08-27T00:00:00+09:00</updated>
+    <updated>2026-12-23T00:00:00+09:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
@@ -170,7 +181,7 @@
        README を参照）。ja レイアウトから呼ばれる -->
   <macro name="contributors-short-訳書">
     <names variable="author">
-      <name form="short" and="text" delimiter=", "/>
+      <name form="short" and="text" delimiter=", " initialize-with=". " name-as-sort-order="all" sort-separator=" "/>
       <et-al term="and others"/>
     </names>
   </macro>
@@ -484,7 +495,7 @@
 
   <macro name="contributors-全角">
     <names variable="author">
-      <name sort-separator="," delimiter="・" delimiter-precedes-last="always"/>
+      <name name-as-sort-order="all" sort-separator=" " delimiter="・" delimiter-precedes-last="always"/>
       <label form="short" plural="never"/>
       <substitute>
         <choose>
@@ -501,7 +512,7 @@
 
   <macro name="contributors-short-全角">
     <names variable="author">
-      <name form="short" delimiter="・"/>
+      <name form="short" delimiter="・" initialize-with=". " name-as-sort-order="all" sort-separator=" "/>
       <label form="short" plural="never"/>
       <substitute>
         <choose>
@@ -520,13 +531,13 @@
     <choose>
       <if type="chapter paper-conference" match="none">
         <names variable="editor translator" delimiter="，">
-          <name delimiter="・"/>
+          <name name-as-sort-order="all" sort-separator=" " delimiter="・"/>
           <label form="short"/>
         </names>
       </if>
       <else>
         <names variable="translator">
-          <name delimiter="・"/>
+          <name name-as-sort-order="all" sort-separator=" " delimiter="・"/>
           <label form="short"/>
         </names>
       </else>
@@ -537,7 +548,7 @@
     <choose>
       <if type="chapter paper-conference" match="any">
         <names variable="container-author editor" delimiter="・">
-          <name delimiter="・" delimiter-precedes-last="always"/>
+          <name name-as-sort-order="all" sort-separator=" " delimiter="・" delimiter-precedes-last="always"/>
           <label form="short" plural="never"/>
         </names>
       </if>
@@ -820,10 +831,12 @@
        空白で直結する。name-part の affix も同エンジンが除去するため回避不能）。
        このため規定25頁の「Fromm, Erich, 1941,」の姓直後のカンマは出せず、
        「Fromm Erich, 1941,」となる。共著2人目以降が名-姓順にならないのも
-       同じ制約（規定19頁）。提出前に手でカンマを足す旨をガイドで案内する -->
+       同じ制約（規定19頁）。提出前に手でカンマを足す旨をガイドで案内する。
+       大文字の JA ではこの制約がかからずカンマも出せるが、ja と出力をそろえるため、
+       下の name では sort-separator を空白にしている -->
   <macro name="contributors-原典-半角">
     <names variable="author">
-      <name and="text" name-as-sort-order="first" sort-separator=", " delimiter=", " delimiter-precedes-last="never"/>
+      <name and="text" name-as-sort-order="all" sort-separator=" " delimiter=", " delimiter-precedes-last="never"/>
     </names>
   </macro>
 
@@ -973,10 +986,13 @@
     </group>
   </macro>
 
+  <!-- 同じ筆頭著者のなかを 単著 → 単独の編書 → 共著 → 共編書 の順に並べるためのキー
+       （規定 4.1、本文18頁）。同じカテゴリーのなかは出版年順なので、2名以上は人数に
+       かかわらず 2 と数える（et-al-min / et-al-use-first で上限をかける） -->
   <macro name="sort-rolecount">
     <group delimiter="-">
       <names variable="author">
-        <name form="count"/>
+        <name form="count" et-al-min="3" et-al-use-first="2"/>
         <substitute>
           <names variable="editor"/>
           <names variable="translator"/>
@@ -1016,16 +1032,19 @@
   </macro>
 
   <!-- ============ CITATION ============ -->
+  <!-- 3名以上は筆頭著者だけに「ほか」「et al.」を付ける（規定 3.2、本文9頁）。区別のために
+       2人目以降を足すとこの形が崩れるので disambiguate-add-names は false にし、同じ年の
+       ものは a, b で区別する -->
   <citation 
     et-al-min="3" 
     et-al-use-first="1" 
     disambiguate-add-year-suffix="true" 
-    disambiguate-add-names="true" 
+    disambiguate-add-names="false" 
     disambiguate-add-givenname="true" 
     givenname-disambiguation-rule="primary-name"
     cite-group-delimiter=", "
     collapse="year">
-    <layout prefix="（" suffix="）" delimiter="; " locale="ja">
+    <layout prefix="（" suffix="）" delimiter="; " locale="ja JA Ja">
       <text macro="layout-citation-全角"/>
     </layout>
     <layout prefix="（" suffix="）" delimiter="; ">
@@ -1042,13 +1061,15 @@
     <sort>
       <key macro="contributors-半角" names-min="1" names-use-first="1"/>
       <key macro="sort-rolecount"/>
+      <!-- 同じ年の共著は著者の組ごとにまとめ、2000a と 2000b が離れないようにする -->
+      <key macro="issued-year-effective"/>
+      <key macro="contributors-半角"/>
       <key macro="year-sort"/>
       <key variable="title"/>
-      <key macro="contributors-半角"/>
     </sort>
 
     <!-- Japanese bibliography -->
-    <layout locale="ja">
+    <layout locale="ja JA Ja">
       <choose>
         <!-- 訳書の規定2部形式（規定 4.4⑹、本文25頁）: 原典の書誌情報.（訳者名訳，
              翻訳の出版年，『訳書のタイトル』出版社名．）
